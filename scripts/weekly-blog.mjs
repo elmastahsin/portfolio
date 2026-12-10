@@ -1,12 +1,13 @@
 // Weekly blog draft generator.
 //
 // Gathers the author's GitHub activity, the topic pool and this week's tech
-// news, asks Claude to write one bilingual post plus a LinkedIn caption, and
+// news, asks Gemini to write one bilingual post plus a LinkedIn caption, and
 // saves it as a *draft* via the portfolio API. Nothing is published here: the
 // draft is approved from /admin, which publishes it and shares it on LinkedIn.
 //
 // Env:
-//   ANTHROPIC_API_KEY        required
+//   GEMINI_API_KEY           required
+//   GEMINI_MODEL             default gemini-flash-latest
 //   PORTFOLIO_ADMIN_TOKEN    required (admin password, sent as Bearer token)
 //   PORTFOLIO_API_URL        default http://localhost:3000
 //   SITE_URL                 public URL used in notifications, default https://tahsinelmas.com
@@ -18,12 +19,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import Anthropic from "@anthropic-ai/sdk";
-import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
+import { GoogleGenAI } from "@google/genai";
 import { z } from "zod";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const MODEL = "claude-opus-5-5";
+const MODEL = process.env.GEMINI_MODEL || "gemini-flash-latest";
 const API_URL = (process.env.PORTFOLIO_API_URL || "http://localhost:3000").replace(/\/$/, "");
 const SITE_URL = (process.env.SITE_URL || "https://tahsinelmas.com").replace(/\/$/, "");
 const GITHUB_USERNAME = process.env.GITHUB_USERNAME || "elmastahsin";
@@ -35,7 +35,11 @@ if (!ADMIN_TOKEN && !DRY_RUN) {
   throw new Error("PORTFOLIO_ADMIN_TOKEN is required");
 }
 
-const client = new Anthropic();
+if (!process.env.GEMINI_API_KEY) {
+  throw new Error("GEMINI_API_KEY is required");
+}
+
+const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
 async function portfolioFetch(pathname, init = {}) {
   const res = await fetch(`${API_URL}${pathname}`, {
@@ -76,44 +80,29 @@ async function getGithubActivity() {
   return lines.length ? lines.slice(0, 80).join("\n") : "No public GitHub activity in the last 7 days.";
 }
 
-// Runs the server-side web search loop, resuming when the server pauses the turn.
+// One grounded call: Gemini runs Google Search itself and returns notes plus the pages it used.
 async function researchTechNews(focus) {
-  const messages = [
-    {
-      role: "user",
-      content:
+  try {
+    const response = await ai.models.generateContent({
+      model: MODEL,
+      contents:
         `Search the web for the most notable news from the past 7 days relevant to a backend engineer working with ${focus}. ` +
         "Return 5-8 items, each with a one-paragraph factual summary, why it matters to backend engineers, the publication date and the source URL. " +
         "Only include items you actually found in search results.",
-    },
-  ];
-
-  for (let attempt = 0; attempt < 5; attempt++) {
-    const response = await client.beta.messages.create({
-      model: MODEL,
-      max_tokens: 16000,
-      betas: ["server-side-fallback-2026-07-01"],
-      fallbacks: "default",
-      thinking: { type: "adaptive" },
-      output_config: { effort: "medium" },
-      tools: [{ type: "web_search_20260209", name: "web_search", max_uses: 8 }],
-      messages,
+      config: { tools: [{ googleSearch: {} }] },
     });
-
-    if (response.stop_reason === "pause_turn") {
-      messages.push({ role: "assistant", content: response.content });
-      continue;
-    }
-    if (response.stop_reason === "refusal") {
-      console.warn("News research was declined, continuing without it");
-      return "No news research available this week.";
-    }
-    return response.content
-      .filter((block) => block.type === "text")
-      .map((block) => block.text)
-      .join("");
+    const notes = response.text;
+    if (!notes) return "No news research available this week.";
+    // The grounded pages, so the writer links real sources rather than recalled URLs.
+    const sources = (response.candidates?.[0]?.groundingMetadata?.groundingChunks || [])
+      .map((chunk) => chunk.web)
+      .filter((web) => web?.uri)
+      .map((web) => `- ${web.title || web.uri}: ${web.uri}`);
+    return sources.length ? `${notes}\n\nSources found:\n${sources.join("\n")}` : notes;
+  } catch (err) {
+    console.warn("News research failed, continuing without it", err);
+    return "No news research available this week.";
   }
-  return "No news research available this week.";
 }
 
 const LocalizedPost = z.object({
@@ -134,6 +123,9 @@ const BlogDraft = z.object({
     .string()
     .describe("English LinkedIn caption: hook line, 3-4 short takeaway lines, a question to readers, 3-5 hashtags. No link (attached separately). Max 1200 chars."),
 });
+
+// Gemini takes a JSON Schema subset; drop the $schema dialect marker it doesn't need.
+const { $schema: _dialect, ...DRAFT_SCHEMA } = z.toJSONSchema(BlogDraft);
 
 const SYSTEM_PROMPT = `You ghostwrite a weekly technical blog post for a software engineer's personal portfolio. The post is published under their name and shared on their LinkedIn, so it must be accurate and sound like a practitioner, not marketing.
 
@@ -218,21 +210,23 @@ Write this week's post. Pick ONE angle:
 
 This week's preferred angle is "${preferred}". Use it unless the material for it is thin, in which case choose the strongest alternative. Do not repeat a subject that is already published.`;
 
-  const response = await client.beta.messages.parse({
+  const response = await ai.models.generateContent({
     model: MODEL,
-    max_tokens: 20000,
-    betas: ["server-side-fallback-2026-07-01"],
-    fallbacks: "default",
-    thinking: { type: "adaptive" },
-    output_config: { effort: "high", format: betaZodOutputFormat(BlogDraft) },
-    system: SYSTEM_PROMPT,
-    messages: [{ role: "user", content: userPrompt }],
+    contents: userPrompt,
+    config: {
+      systemInstruction: SYSTEM_PROMPT,
+      maxOutputTokens: 20000,
+      responseMimeType: "application/json",
+      responseJsonSchema: DRAFT_SCHEMA,
+    },
   });
 
-  if (response.stop_reason === "refusal") throw new Error("Claude declined to write this week's post");
-  if (response.stop_reason === "max_tokens") throw new Error("Post generation hit max_tokens; raise the limit");
-  const draft = response.parsed_output;
-  if (!draft) throw new Error("Claude returned no parseable post");
+  const finish = response.candidates?.[0]?.finishReason;
+  if (finish === "MAX_TOKENS") throw new Error("Post generation hit maxOutputTokens; raise the limit");
+  if (finish && finish !== "STOP") throw new Error(`Gemini stopped early (${finish})`);
+  if (!response.text) throw new Error("Gemini returned no post");
+  // The schema guides the model; parse() is the actual check before anything is saved.
+  const draft = BlogDraft.parse(JSON.parse(response.text));
 
   const today = new Date();
   const stamp = today.toISOString().slice(0, 10);
@@ -256,7 +250,7 @@ This week's preferred angle is "${preferred}". Use it unless the material for it
 
   console.log(`Angle: ${draft.angle} (preferred: ${preferred})`);
   console.log(`Title: ${post.title}`);
-  console.log(`Usage: ${JSON.stringify(response.usage)}`);
+  console.log(`Usage: ${JSON.stringify(response.usageMetadata)}`);
 
   if (DRY_RUN) {
     console.log(JSON.stringify(post, null, 2));

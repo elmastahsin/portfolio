@@ -19,7 +19,7 @@ jobs:
       - name: Generate draft
         working-directory: /home/tahsin/server/portfolio
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           PORTFOLIO_ADMIN_TOKEN: ${{ secrets.PORTFOLIO_ADMIN_TOKEN }}
           PORTFOLIO_API_URL: http://localhost:3000
           SITE_URL: https://tahsinelmas.com
