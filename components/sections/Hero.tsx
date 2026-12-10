@@ -47,7 +47,7 @@ export default function Hero() {
     >
       {/* Recede and fade-in live on separate elements: an animation's fill would
           otherwise pin the transform and freeze the scroll effect. */}
-      <div className="hero-recede max-w-[1080px] w-full mx-auto text-center">
+      <div className="hero-recede max-w-[1080px] w-full mx-auto text-left">
         <div className="animate-fade-in">
         <p className="text-sm md:text-[17px] text-text-secondary mb-5 inline-flex items-center gap-2">
           <span className="w-2 h-2 rounded-full bg-accent-primary" aria-hidden />
@@ -58,15 +58,15 @@ export default function Hero() {
           {profile.name}
         </h1>
 
-        <p className="mt-4 font-display font-semibold text-text-secondary text-[clamp(1.375rem,1.1rem+1.4vw,2.5rem)] leading-tight tracking-[-0.02em]">
+        <p className="mt-4 font-display italic text-text-secondary text-[clamp(1.375rem,1.1rem+1.4vw,2.5rem)] leading-tight tracking-[-0.02em]">
           {profile.title}
         </p>
 
-        <p className="mt-6 mx-auto max-w-2xl text-[17px] md:text-[19px] leading-relaxed text-text-secondary">
+        <p className="mt-6 max-w-2xl text-[17px] md:text-[19px] leading-relaxed text-text-secondary">
           {profile.tagline}
         </p>
 
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
+        <div className="mt-10 flex flex-wrap items-center justify-start gap-x-8 gap-y-4">
           <Button size="lg" onClick={() => scrollToSection("projects")}>
             {language === "tr" ? "Projeleri gör" : "See projects"}
           </Button>

@@ -2,7 +2,7 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Palette follows Apple's product pages: near-white canvas, #F5F5F7 tiles,
+/* Warm paper palette: off-white canvas, hairline borders instead of grey tiles,
    one accent used only for links and primary actions. */
 :root {
   /* Motion: durations map to Apple's "response", easings to damping ratio.
@@ -16,20 +16,20 @@
 
   /* Translucent material. Alpha + blur are separate so the reduced-transparency
      fallback can solidify the surface without touching layout. */
-  --material-bg: rgba(251, 251, 253, 0.8);
+  --material-bg: rgba(246, 244, 239, 0.82);
   --material-blur: 20px;
   --material-saturate: 180%;
   --material-edge: rgba(0, 0, 0, 0.08);
 
-  --focus-ring-offset: #fbfbfd;
+  --focus-ring-offset: #f6f4ef;
 
-  --bg-primary: #fbfbfd;
-  --bg-secondary: #ffffff;
-  --bg-tertiary: #f5f5f7;
-  --text-primary: #1d1d1f;
-  --text-secondary: #6e6e73;
-  --text-tertiary: #86868b;
-  --border-color: #d2d2d7;
+  --bg-primary: #f6f4ef;
+  --bg-secondary: #fbfaf7;
+  --bg-tertiary: #eeebe4;
+  --text-primary: #1c1b19;
+  --text-secondary: #5c5850;
+  --text-tertiary: #7a756b;
+  --border-color: #dcd7cc;
 
   /* Default accent (theme "emerald"): a green dark enough for 4.5:1 link text. */
   --accent-primary: #0a7d4f;
@@ -40,11 +40,11 @@
   --card-hover-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.18);
 
   /* Badges stay neutral; colour is reserved for the accent. */
-  --badge-indigo-bg: #f5f5f7;
-  --badge-indigo-text: #1d1d1f;
+  --badge-indigo-bg: #eeebe4;
+  --badge-indigo-text: #1c1b19;
   --badge-indigo-border: transparent;
-  --badge-violet-bg: #f5f5f7;
-  --badge-violet-text: #1d1d1f;
+  --badge-violet-bg: #eeebe4;
+  --badge-violet-text: #1c1b19;
   --badge-violet-border: transparent;
   --badge-green-bg: rgba(10, 125, 79, 0.08);
   --badge-green-text: #0a7d4f;
@@ -52,43 +52,43 @@
 }
 
 html.dark {
-  --material-bg: rgba(22, 22, 23, 0.8);
+  --material-bg: rgba(20, 19, 17, 0.82);
   --material-edge: rgba(255, 255, 255, 0.1);
-  --focus-ring-offset: #000000;
+  --focus-ring-offset: #121110;
 
-  --bg-primary: #000000;
-  --bg-secondary: #161617;
-  --bg-tertiary: #1d1d1f;
-  --text-primary: #f5f5f7;
-  --text-secondary: #a1a1a6;
-  --text-tertiary: #86868b;
-  --border-color: #424245;
+  --bg-primary: #121110;
+  --bg-secondary: #1a1917;
+  --bg-tertiary: #22201d;
+  --text-primary: #ece8e1;
+  --text-secondary: #a8a296;
+  --text-tertiary: #8c867b;
+  --border-color: #34312c;
 
-  --accent-primary: #30d158;
-  --accent-secondary: #30d158;
-  --accent-muted: rgba(48, 209, 88, 0.12);
+  --accent-primary: #5cc48f;
+  --accent-secondary: #5cc48f;
+  --accent-muted: rgba(92, 196, 143, 0.12);
 
   --card-hover-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.8);
 
-  --badge-indigo-bg: #1d1d1f;
-  --badge-indigo-text: #f5f5f7;
-  --badge-violet-bg: #1d1d1f;
-  --badge-violet-text: #f5f5f7;
-  --badge-green-bg: rgba(48, 209, 88, 0.12);
-  --badge-green-text: #30d158;
+  --badge-indigo-bg: #22201d;
+  --badge-indigo-text: #ece8e1;
+  --badge-violet-bg: #22201d;
+  --badge-violet-text: #ece8e1;
+  --badge-green-bg: rgba(92, 196, 143, 0.12);
+  --badge-green-text: #5cc48f;
 }
 
-/* Theme colours chosen in /admin. Apple system colours, darkened in light mode
-   where the system value fails contrast as text. */
+/* Theme colours chosen in /admin. Muted inks, darkened in light mode
+   where the value would fail contrast as text. */
 html.theme-cyan {
-  --accent-primary: #0071e3;
-  --accent-secondary: #0071e3;
-  --accent-muted: rgba(0, 113, 227, 0.08);
+  --accent-primary: #2b59a8;
+  --accent-secondary: #2b59a8;
+  --accent-muted: rgba(43, 89, 168, 0.08);
 }
 html.dark.theme-cyan {
-  --accent-primary: #2997ff;
-  --accent-secondary: #2997ff;
-  --accent-muted: rgba(41, 151, 255, 0.12);
+  --accent-primary: #8fb3f0;
+  --accent-secondary: #8fb3f0;
+  --accent-muted: rgba(143, 179, 240, 0.12);
 }
 
 html.theme-amber {
@@ -138,10 +138,10 @@ html.dark.theme-red {
   --shadow-card: var(--card-shadow);
   --shadow-card-hover: var(--card-hover-shadow);
   
-  /* SF Pro on Apple devices (via the system font), Inter everywhere else. */
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-inter), system-ui, sans-serif;
-  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", var(--font-inter), system-ui, sans-serif;
-  --font-mono: ui-monospace, "SF Mono", var(--font-jetbrains), monospace;
+  /* Same type on every device: Inter body, Fraunces serif headings, JetBrains Mono meta. */
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 
   /* damping 1.0 - settles without overshoot. Default for everything. */
   --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
@@ -281,17 +281,30 @@ html.theme-changing *::after {
   border-radius: 4px;
 }
 
-/* Apple-style section heading: the title in full ink, the line after it in grey. */
+/* Section heading: serif title over a hairline, subtitle in the body face. */
 .headline {
   font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(2rem, 1.4rem + 2.6vw, 3.5rem);
-  line-height: 1.07;
-  letter-spacing: -0.028em;
+  font-weight: 400;
+  font-size: clamp(2.25rem, 1.6rem + 2.6vw, 3.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
   color: var(--text-primary);
 }
 .headline-muted {
+  display: block;
+  margin-top: 0.9rem;
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  letter-spacing: 0;
   color: var(--text-secondary);
+}
+
+/* Serif headings read heavier than the old sans at the same weight, and tight
+   negative tracking crowds them. Unlayered, so it wins over Tailwind utilities. */
+.font-display {
+  font-weight: 450;
+  letter-spacing: -0.012em;
 }
 
 /* Scroll reveal. Hidden only once JS has marked <html>, so content never
@@ -376,7 +389,7 @@ html.theme-changing *::after {
   font-size: 0.875rem;
   line-height: 1.55;
   background: var(--bg-tertiary);
-  border-radius: 18px;
+  border-radius: 10px;
   padding: 1.25rem 1.5rem;
   overflow-x: auto;
 }

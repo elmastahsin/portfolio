@@ -85,6 +85,7 @@ export default function AdminDashboardPage() {
     githubLink: string;
     liveLink: string;
     caseStudyLink: string;
+    visibility: "public" | "private";
   }[]>([]);
 
   // Experience Form fields
@@ -194,7 +195,8 @@ export default function AdminDashboardPage() {
       keyImpact: p.keyImpact || "",
       githubLink: p.githubLink || "",
       liveLink: p.liveLink || "",
-      caseStudyLink: p.caseStudyLink || ""
+      caseStudyLink: p.caseStudyLink || "",
+      visibility: p.visibility || "public"
     })));
 
     setExperienceList((profile.experience || []).map(e => ({
@@ -595,7 +597,8 @@ export default function AdminDashboardPage() {
         keyImpact: p.keyImpact.trim(),
         githubLink: p.githubLink.trim() || undefined,
         liveLink: p.liveLink.trim() || undefined,
-        caseStudyLink: p.caseStudyLink.trim() || undefined
+        caseStudyLink: p.caseStudyLink.trim() || undefined,
+        visibility: p.visibility
       })).filter(p => p.title.length > 0),
       experience: experienceList.map(e => ({
         company: e.company.trim(),
@@ -1373,7 +1376,7 @@ export default function AdminDashboardPage() {
                     <h3 className="font-mono text-xs text-accent-primary font-bold">// 5. Featured Projects</h3>
                     <button
                       type="button"
-                      onClick={() => setProjectsList(prev => [...prev, { title: "", description: "", techStack: "", keyImpact: "", githubLink: "", liveLink: "", caseStudyLink: "" }])}
+                      onClick={() => setProjectsList(prev => [...prev, { title: "", description: "", techStack: "", keyImpact: "", githubLink: "", liveLink: "", caseStudyLink: "", visibility: "public" }])}
                       className="inline-flex items-center gap-1 text-[10px] font-mono text-accent-primary hover:opacity-80 cursor-pointer"
                     >
                       + Add Project
@@ -1482,6 +1485,20 @@ export default function AdminDashboardPage() {
                               className="w-full px-3 py-1.5 rounded border border-border-color bg-bg-primary text-text-primary text-xs focus:outline-none focus:ring-1 focus:ring-accent-primary"
                               placeholder="/blog/case-study"
                             />
+                          </div>
+
+                          <div className="sm:col-span-4">
+                            <label className="block text-[9px] font-bold text-text-tertiary uppercase tracking-wider mb-1 font-mono">
+                              Repository
+                            </label>
+                            <select
+                              value={proj.visibility}
+                              onChange={(e) => setProjectsList(prev => prev.map((p, i) => i === idx ? { ...p, visibility: e.target.value as "public" | "private" } : p))}
+                              className="w-full px-3 py-1.5 rounded border border-border-color bg-bg-primary text-text-primary text-xs focus:outline-none focus:ring-1 focus:ring-accent-primary"
+                            >
+                              <option value="public">Public (show code link)</option>
+                              <option value="private">Private (hide code link)</option>
+                            </select>
                           </div>
                         </div>
                       </div>

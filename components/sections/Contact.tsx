@@ -73,6 +73,21 @@ export default function Contact() {
                 </a>
               </dd>
             </div>
+            {profile.socials.github && (
+              <div className="border-t border-border-color py-5">
+                <dt className="text-sm text-text-secondary">GitHub</dt>
+                <dd className="mt-1">
+                  <a
+                    href={profile.socials.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[17px] text-accent-primary hover:underline break-all"
+                  >
+                    {profile.socials.github.replace(/^https?:\/\/(www\.)?/, "")}
+                  </a>
+                </dd>
+              </div>
+            )}
             {profile.socials.linkedin && (
               <div className="border-t border-border-color py-5">
                 <dt className="text-sm text-text-secondary">LinkedIn</dt>
@@ -92,7 +107,7 @@ export default function Contact() {
         </Reveal>
 
         <Reveal delay={80} className="lg:col-span-7">
-          <form onSubmit={handleSubmit} className="rounded-[28px] bg-bg-tertiary dark:bg-bg-secondary p-6 md:p-10 space-y-4" noValidate>
+          <form onSubmit={handleSubmit} className="rounded-xl border border-border-color bg-bg-secondary p-6 md:p-10 space-y-4" noValidate>
             {status === "success" && (
               <div role="status" className="flex items-start gap-3 rounded-xl bg-accent-muted p-4 text-text-primary animate-fade-in">
                 <CheckCircle2 size={20} className="shrink-0 mt-0.5 text-accent-primary" />

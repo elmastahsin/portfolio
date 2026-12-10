@@ -56,7 +56,7 @@ export default function BlogSection() {
           <Reveal key={post.slug} delay={(idx % 3) * 70} className="flex">
             <a
               href={`/blog/${post.slug}`}
-              className="press-motion group flex flex-1 flex-col rounded-[28px] bg-bg-tertiary dark:bg-bg-secondary p-8 hover:-translate-y-1 hover:shadow-card-hover"
+              className="press-motion group flex flex-1 flex-col rounded-xl border border-border-color bg-bg-secondary p-8 hover:border-text-tertiary"
             >
               <p className="text-sm text-text-secondary">
                 {post.category} · {post.readTime}

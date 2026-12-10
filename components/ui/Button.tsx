@@ -19,7 +19,7 @@ export default function Button({
   ...props
 }: ButtonProps) {
   const baseStyles =
-    "press-motion inline-flex items-center justify-center font-normal rounded-full " +
+    "press-motion inline-flex items-center justify-center font-normal rounded-md " +
     "focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary " +
     "focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--focus-ring-offset)] " +
     "disabled:opacity-50 disabled:pointer-events-none active:scale-[0.97]";

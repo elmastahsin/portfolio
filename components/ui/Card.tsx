@@ -17,7 +17,7 @@ export default function Card({
   return (
     <div
       className={`
-        press-motion rounded-[28px] bg-bg-secondary p-6
+        press-motion rounded-xl border border-border-color bg-bg-secondary p-6
         ${hoverEffect ? "hover:-translate-y-0.5 hover:shadow-card-hover" : ""}
         ${className}
       `}

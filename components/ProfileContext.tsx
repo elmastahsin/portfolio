@@ -32,10 +32,13 @@ export function ProfileProvider({ children, initialProfile }: ProfileProviderPro
         console.error("Failed to parse custom profile data", err);
       }
     }
-    if (initialProfile) {
-      setProfile(initialProfile);
+    if (language === "tr") {
+      // shortcut: Turkish copy is static in data/profile.ts, so admin edits only change English; move it into the DB if TR needs editing from /admin.
+      setProfile(initialProfile
+        ? { ...profileDataTr, email: initialProfile.email, socials: initialProfile.socials, cvUrl: initialProfile.cvUrl, profileImage: initialProfile.profileImage, themeColor: initialProfile.themeColor }
+        : profileDataTr);
     } else {
-      setProfile(language === "tr" ? profileDataTr : profileDataEn);
+      setProfile(initialProfile || profileDataEn);
     }
   }, [language, initialProfile]);
 

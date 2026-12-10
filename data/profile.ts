@@ -15,6 +15,8 @@ export interface Project {
   githubLink?: string;
   liveLink?: string;
   caseStudyLink?: string;
+  // Private repos are listed without a code link; missing means public.
+  visibility?: "public" | "private";
 }
 
 export interface ExperienceItem {
@@ -92,7 +94,7 @@ export const translations = {
       experienceSubtitle: "Where I've worked.",
       educationTitle: "Education",
       educationSubtitle: "Where I studied.",
-      certificationsTitle: "Awards",
+      certificationsTitle: "Awards & Certifications",
       certificationsSubtitle: "Recognition along the way.",
       contactTitle: "Contact",
       contactSubtitle: "Tell me about your project or role.",
@@ -138,7 +140,7 @@ export const translations = {
       experienceSubtitle: "Çalıştığım yerler.",
       educationTitle: "Eğitim",
       educationSubtitle: "Okuduğum yer.",
-      certificationsTitle: "Ödüller",
+      certificationsTitle: "Ödüller & Sertifikalar",
       certificationsSubtitle: "Yol boyunca gelen takdirler.",
       contactTitle: "İletişim",
       contactSubtitle: "Projenizden veya pozisyondan bahsedin.",
@@ -193,48 +195,108 @@ export const profileDataEn: ProfileData = {
   ],
   projects: [
     {
-      title: "Gurme Restaurant Recommendation App",
-      description: "A restaurant recommendation platform engineered with RESTful APIs, Spring Boot, and PostgreSQL in a containerized Docker environment.",
-      techStack: ["Java", "Spring Boot", "PostgreSQL", "Docker", "REST APIs"],
-      keyImpact: "Awarded 5th place out of 35 engineering projects at METU-CENG Demo Day 2025.",
-      githubLink: "https://github.com/elmastahsin",
-      liveLink: "https://senior.ceng.metu.edu.tr/2025/GURME/"
+      title: "Gurme – Restaurant Recommendation Platform",
+      description: "A restaurant recommendation platform built on Spring Boot REST APIs and PostgreSQL, with a Python recommendation service, all running in Docker.",
+      techStack: [
+        "Java",
+        "Spring Boot",
+        "PostgreSQL",
+        "Python",
+        "Docker"
+      ],
+      keyImpact: "Placed 5th out of 35 projects at METU-CENG Demo Day 2025.",
+      liveLink: "https://senior.ceng.metu.edu.tr/2025/GURME/",
+      visibility: "private"
+    },
+    {
+      title: "Todo Pay – Statement to Payment Reminders",
+      description: "Turns a credit card statement into a payment to-do list. A Spring Boot API with an OCR and LLM pipeline extracts due dates and amounts, and React and Flutter clients schedule reminders. It never touches money or stores card numbers.",
+      techStack: [
+        "Java 21",
+        "Spring Boot",
+        "PostgreSQL",
+        "Flutter",
+        "React",
+        "LLM"
+      ],
+      keyImpact: "Live in production, with reminders 7, 3 and 1 days before each due date.",
+      liveLink: "https://todo-pay.tahsinelmas.com",
+      visibility: "private"
+    },
+    {
+      title: "The Office – Agent Sessions as a Voxel Office",
+      description: "A native macOS app that shows live Claude Code and Gemini agent sessions as animated 3D voxel coworkers. Each session gets a desk, subagents appear beside their parent, and permission prompts can be approved straight from the scene.",
+      techStack: [
+        "Swift",
+        "SwiftUI",
+        "SceneKit",
+        "SwiftTerm"
+      ],
+      keyImpact: "Embedded terminal, per-account quota tracking and one-click session takeover, all in one window.",
+      visibility: "private"
+    },
+    {
+      title: "Varlık – Wealth & Asset Tracker",
+      description: "Tracks gold, foreign currency and crypto holdings in one place, with live prices and portfolio value across asset types.",
+      techStack: [
+        "TypeScript",
+        "React Native",
+        "PostgreSQL",
+        "Docker"
+      ],
+      keyImpact: "Live, multi-currency portfolio tracking on web and mobile.",
+      liveLink: "https://varlik.tahsinelmas.com",
+      visibility: "private"
+    },
+    {
+      title: "DisplayDeck – External Monitor Control for macOS",
+      description: "A menu bar app that switches monitor inputs, sets hardware brightness and contrast over DDC/CI, and changes resolution on Apple Silicon Macs.",
+      techStack: [
+        "Swift",
+        "SwiftUI",
+        "DDC/CI",
+        "Homebrew"
+      ],
+      keyImpact: "Signed with Developer ID, notarized and installable with one brew command.",
+      visibility: "private"
     },
     {
       title: "Spine – AirPods Posture Coach for macOS",
-      description: "An open-source macOS menu bar app that tracks head tilt through the motion sensors in AirPods against a calibrated baseline and gives a short spoken nudge after sustained slouching. Fully on-device: no camera, no network calls, no third-party dependencies.",
-      techStack: ["Swift", "SwiftUI", "CoreMotion", "XCTest", "Homebrew"],
-      keyImpact: "Shipped as an MIT-licensed app installable via a personal Homebrew tap, with unit-tested posture-evaluation and calibration logic.",
-      githubLink: "https://github.com/elmastahsin/spine"
+      description: "A menu bar app that reads head tilt from the motion sensors in AirPods, compares it with a calibrated baseline and gives a short spoken nudge after sustained slouching. Fully on-device: no camera, no network, no third-party dependencies.",
+      techStack: [
+        "Swift",
+        "SwiftUI",
+        "CoreMotion",
+        "XCTest",
+        "Homebrew"
+      ],
+      keyImpact: "MIT-licensed, installable from my Homebrew tap, with unit-tested calibration logic.",
+      githubLink: "https://github.com/elmastahsin/spine",
+      visibility: "public"
     },
     {
-      title: "FocusBlocker – macOS Website & App Blocker",
-      description: "A macOS menu bar app that blocks distracting websites and apps for a set time. A SwiftUI front end talks to a privileged daemon that enforces blocks via the hosts file, DNS cache flushes and app termination, with shared logic in a separate Swift package.",
-      techStack: ["Swift", "SwiftUI", "Swift Package Manager", "launchd Daemon", "Homebrew"],
-      keyImpact: "Designed a split app/daemon architecture with code-signing checks so blocks can't be bypassed by simply quitting the app.",
-      githubLink: "https://github.com/elmastahsin/focusblocker"
+      title: "FocusBlocker – Website & App Blocker for macOS",
+      description: "Blocks distracting websites and apps for a set time. A SwiftUI front end talks to a privileged launchd daemon that enforces blocks through the hosts file, DNS cache flushes and app termination.",
+      techStack: [
+        "Swift",
+        "SwiftUI",
+        "launchd",
+        "Swift Package Manager"
+      ],
+      keyImpact: "Split app/daemon design with code-signing checks, so quitting the app does not lift a block.",
+      githubLink: "https://github.com/elmastahsin/focusblocker",
+      visibility: "public"
     },
     {
-      title: "UNO-like Multiplayer Game Engine",
-      description: "A real-time multiplayer card game system implementing core game logic, leaderboards, and JWT-based authentication to manage session integrity and multiplayer state flow.",
-      techStack: ["Java", "Spring Boot", "JavaFX", "JWT", "REST APIs"],
-      keyImpact: "Engineered real-time multiplayer state orchestration and secure JWT authentication.",
-      githubLink: "https://github.com/elmastahsin/CENG453_20242_Group3_frontend"
-    },
-    {
-      title: "Varlık (Wealth & Asset Tracking Platform)",
-      description: "A cross-platform financial wealth and asset tracking application designed for multi-category asset management and real-time financial tracking.",
-      techStack: ["Java", "Spring Boot", "React Native", "PostgreSQL", "REST APIs"],
-      keyImpact: "Delivered a cross-platform mobile and backend architecture for multi-currency financial tracking.",
-      githubLink: "https://github.com/elmastahsin",
-      liveLink: "https://varlik.tahsinelmas.com"
-    },
-    {
-      title: "MTTR Prediction System (ML for Electrical Utilities)",
-      description: "A machine learning pipeline developed for electrical utility infrastructure to predict Mean Time to Repair (MTTR), improving predictive maintenance and grid reliability.",
-      techStack: ["Python", "Machine Learning", "Scikit-Learn", "SQL", "Pandas"],
-      keyImpact: "Optimized maintenance scheduling and outage restoration analysis for electrical utilities.",
-      githubLink: "https://github.com/elmastahsin"
+      title: "LinguaFill – Localized Form Filler",
+      description: "A Chrome extension that fills forms with one coherent mock persona in Turkish, English or German, including checksum-valid national IDs, tax IDs, IBANs and Luhn test cards.",
+      techStack: [
+        "JavaScript",
+        "Chrome Extension (MV3)"
+      ],
+      keyImpact: "Saves QA time on localized forms, where random data fails validation.",
+      githubLink: "https://github.com/elmastahsin/fake-filler-extension",
+      visibility: "public"
     }
   ],
   experience: [
@@ -299,81 +361,186 @@ export const profileDataEn: ProfileData = {
 
 export const profileDataTr: ProfileData = {
   name: "Tahsin Elmas",
-  title: "Computer Engineer & Backend Developer",
-  tagline: "Spring, Mikroservisler, Docker, AWS ve ML Pipeline'larında 3+ yıl deneyimli Bilgisayar Mühendisi & Backend Geliştirici.",
+  title: "Bilgisayar Mühendisi & Yazılım Geliştirici",
+  tagline: "Spring, Mikroservisler, Docker, AWS ve ML pipeline'larında 3+ yıl deneyimli Java Backend Geliştirici & Teknik Eğitim Uzmanı.",
   location: "Ankara, Türkiye",
-  email: "tahsinelmasdev@gmail.com",
+  email: "contact@tahsinelmas.com",
   cvUrl: "/TahsinELMAS.pdf",
   profileImage: "/images/profile.jpg",
-  themeColor: "emerald",
+  themeColor: "cyan",
   socials: {
     github: "https://github.com/elmastahsin",
     linkedin: "https://linkedin.com/in/tahsinelmas",
-    email: "mailto:tahsinelmasdev@gmail.com"
+    email: "mailto:contact@tahsinelmas.com"
   },
   about: {
-    bio: "Java Backend Geliştirme ve Yazılım Mimarisi süreçlerinde 3 yılı aşkın deneyime sahip Bilgisayar Mühendisi. SDLC ve Çevik (Agile) metodolojilerde uzman; Core Java, Spring Framework, Mikroservisler, Kafka, Docker ve AWS konularında güçlü teknik yetkinliğe sahip. Ölçeklenebilir backend uygulamaları ve yüksek performanslı kurumsal sistemler geliştirmede kanıtlanmış başarı.",
-    currentRole: "IT KRAFT şirketinde Bilgisayar Mühendisi & Backend Geliştirici",
+    bio: "Java Backend Geliştirme alanında uzmanlaşmış, 3 yılı aşkın deneyime sahip yazılım mühendisi. SDLC ve Agile metodolojilerinde yetkin; Core Java, Spring Framework, Mikroservisler, Kafka, Docker ve AWS konularında güçlü uzmanlık.",
+    currentRole: "Bilgisayar Mühendisi & Yazılım Geliştirici",
     educationSummary: "Orta Doğu Teknik Üniversitesi (METU / ODTÜ) — Bilgisayar Mühendisliği (Lisans)",
-    careerFocus: "Ölçeklenebilir kurumsal backend uygulamaları, mikroservis mimarileri ve yüksek performanslı yazılım sistemleri geliştirmek.",
-    interests: ["Java Backend Mimarisi", "Spring Framework & Mikroservisler", "Makine Öğrenmesi & LLM Hatları", "Bulut & DevOps (Docker, AWS, Kafka)", "Yazılım Mühendisliği & Temiz Kod"]
+    careerFocus: "Ölçeklenebilir kurumsal backend uygulamaları ve mikroservisler tasarlamak, yüksek kaliteli teknik eğitim programlarına liderlik etmek.",
+    interests: [
+      "Java Backend Mimarisi",
+      "Spring Framework & Mikroservisler",
+      "Makine Öğrenmesi & LLM Pipeline'ları",
+      "Bulut & DevOps: Docker · AWS · Kafka"
+    ]
   },
   skills: [
-    { title: "Programlama Dilleri", items: ["Java", "Python", "Swift", "C", "C++", "SQL", "TypeScript"] },
-    { title: "Backend & Teknolojiler", items: ["Spring Framework", "FastAPI", "Hibernate", "Mikroservisler", "Kafka", "Docker", "AWS"] },
-    { title: "Veritabanları & Araçlar", items: ["PostgreSQL", "MySQL", "Elasticsearch", "Postman", "Swagger", "Git"] },
-    { title: "Mobil & Masaüstü", items: ["SwiftUI", "macOS Menu Bar Apps", "React Native"] }
+    {
+      title: "Programlama Dilleri",
+      items: [
+        "Java",
+        "Python",
+        "Swift",
+        "TypeScript",
+        "SQL",
+        "C",
+        "C++"
+      ]
+    },
+    {
+      title: "Backend & Teknolojiler",
+      items: [
+        "Spring Framework",
+        "FastAPI",
+        "Hibernate",
+        "Microservices",
+        "Kafka",
+        "Docker",
+        "AWS"
+      ]
+    },
+    {
+      title: "Veritabanları & Araçlar",
+      items: [
+        "PostgreSQL",
+        "MySQL",
+        "Elasticsearch",
+        "Postman",
+        "Swagger",
+        "Git"
+      ]
+    },
+    {
+      title: "Mobil & Masaüstü",
+      items: [
+        "SwiftUI",
+        "macOS Menu Bar Apps",
+        "React Native",
+        "Flutter"
+      ]
+    }
   ],
   projects: [
     {
-      title: "Gurme Restoran Öneri Uygulaması",
-      description: "Dockerize edilmiş ortamda RESTful API'ler, Spring Boot ve PostgreSQL kullanılarak geliştirilmiş restoran öneri platformu.",
-      techStack: ["Java", "Spring Boot", "PostgreSQL", "Docker", "REST APIs"],
-      keyImpact: "METU-CENG Demo Day 2025'te 35 mühendislik projesi arasında 5.lik ödülü kazandı.",
-      githubLink: "https://github.com/elmastahsin",
-      liveLink: "https://senior.ceng.metu.edu.tr/2025/GURME/"
+      title: "Gurme – Restoran Öneri Platformu",
+      description: "Spring Boot REST API'leri ve PostgreSQL üzerine kurulu, Python öneri servisiyle birlikte Docker'da çalışan restoran öneri platformu.",
+      techStack: [
+        "Java",
+        "Spring Boot",
+        "PostgreSQL",
+        "Python",
+        "Docker"
+      ],
+      keyImpact: "METU-CENG Demo Day 2025'te 35 proje arasında 5. oldu.",
+      liveLink: "https://senior.ceng.metu.edu.tr/2025/GURME/",
+      visibility: "private"
+    },
+    {
+      title: "Todo Pay – Ekstreden Ödeme Hatırlatıcısına",
+      description: "Kredi kartı ekstresini ödeme yapılacaklar listesine çevirir. Spring Boot API'si OCR ve LLM hattıyla son ödeme tarihini ve tutarı çıkarır; React ve Flutter istemcileri hatırlatma kurar. Para hareketi yapmaz, kart numarası saklamaz.",
+      techStack: [
+        "Java 21",
+        "Spring Boot",
+        "PostgreSQL",
+        "Flutter",
+        "React",
+        "LLM"
+      ],
+      keyImpact: "Canlıda; her son ödeme tarihinden 7, 3 ve 1 gün önce hatırlatır.",
+      liveLink: "https://todo-pay.tahsinelmas.com",
+      visibility: "private"
+    },
+    {
+      title: "The Office – Ajan Oturumları için Voxel Ofis",
+      description: "Canlı Claude Code ve Gemini ajan oturumlarını animasyonlu 3D voxel çalışma arkadaşları olarak gösteren yerel macOS uygulaması. Her oturumun bir masası var, alt ajanlar ebeveyninin yanında belirir, izin istekleri sahneden onaylanır.",
+      techStack: [
+        "Swift",
+        "SwiftUI",
+        "SceneKit",
+        "SwiftTerm"
+      ],
+      keyImpact: "Gömülü terminal, hesap bazlı kota takibi ve tek tıkla oturum devralma tek pencerede.",
+      visibility: "private"
+    },
+    {
+      title: "Varlık – Varlık Takip Uygulaması",
+      description: "Altın, döviz ve kripto varlıklarını tek yerde, canlı fiyatlarla ve toplam portföy değeriyle takip eder.",
+      techStack: [
+        "TypeScript",
+        "React Native",
+        "PostgreSQL",
+        "Docker"
+      ],
+      keyImpact: "Web ve mobilde canlı, çok para birimli portföy takibi.",
+      liveLink: "https://varlik.tahsinelmas.com",
+      visibility: "private"
+    },
+    {
+      title: "DisplayDeck – macOS için Harici Monitör Kontrolü",
+      description: "Apple Silicon Mac'lerde monitör girişini değiştiren, DDC/CI ile donanım parlaklığı ve kontrastını ayarlayan, çözünürlüğü değiştiren menü çubuğu uygulaması.",
+      techStack: [
+        "Swift",
+        "SwiftUI",
+        "DDC/CI",
+        "Homebrew"
+      ],
+      keyImpact: "Developer ID ile imzalı, notarize edilmiş, tek brew komutuyla kurulur.",
+      visibility: "private"
     },
     {
       title: "Spine – macOS için AirPods Duruş Koçu",
-      description: "AirPods'taki hareket sensörleriyle baş eğimini kalibre edilmiş referansa göre takip eden ve uzun süre kambur durulduğunda kısa bir sesli uyarı veren açık kaynak macOS menü çubuğu uygulaması. Tamamen cihaz üzerinde çalışır: kamera, ağ çağrısı veya üçüncü parti bağımlılık yok.",
-      techStack: ["Swift", "SwiftUI", "CoreMotion", "XCTest", "Homebrew"],
-      keyImpact: "MIT lisansıyla, kişisel Homebrew tap üzerinden kurulabilir şekilde yayınlandı; duruş değerlendirme ve kalibrasyon mantığı birim testleriyle kapsandı.",
-      githubLink: "https://github.com/elmastahsin/spine"
+      description: "AirPods'un hareket sensörlerinden baş eğimini okuyup kalibre edilmiş bir referansla karşılaştıran, uzun süre kambur oturunca kısa bir sesli uyarı veren menü çubuğu uygulaması. Tamamen cihaz üzerinde: kamera yok, ağ yok, üçüncü parti bağımlılık yok.",
+      techStack: [
+        "Swift",
+        "SwiftUI",
+        "CoreMotion",
+        "XCTest",
+        "Homebrew"
+      ],
+      keyImpact: "MIT lisanslı, kendi Homebrew tap'imden kurulur; kalibrasyon mantığı birim testli.",
+      githubLink: "https://github.com/elmastahsin/spine",
+      visibility: "public"
     },
     {
-      title: "FocusBlocker – macOS Site ve Uygulama Engelleyici",
-      description: "Dikkat dağıtan web sitelerini ve uygulamaları belirli bir süre engelleyen macOS menü çubuğu uygulaması. SwiftUI arayüzü; hosts dosyası, DNS önbellek temizliği ve uygulama sonlandırma ile engeli uygulayan ayrıcalıklı bir daemon ile haberleşir, ortak mantık ayrı bir Swift paketinde tutulur.",
-      techStack: ["Swift", "SwiftUI", "Swift Package Manager", "launchd Daemon", "Homebrew"],
-      keyImpact: "Engellerin uygulamayı kapatarak aşılamaması için kod imzası doğrulamalı uygulama/daemon mimarisi tasarlandı.",
-      githubLink: "https://github.com/elmastahsin/focusblocker"
+      title: "FocusBlocker – macOS için Site ve Uygulama Engelleyici",
+      description: "Dikkat dağıtan siteleri ve uygulamaları belirli bir süre engeller. SwiftUI arayüzü, engeli hosts dosyası, DNS önbellek temizleme ve uygulama sonlandırma ile uygulayan yetkili bir launchd servisiyle konuşur.",
+      techStack: [
+        "Swift",
+        "SwiftUI",
+        "launchd",
+        "Swift Package Manager"
+      ],
+      keyImpact: "Kod imzası kontrollü uygulama/servis ayrımı sayesinde uygulamayı kapatmak engeli kaldırmaz.",
+      githubLink: "https://github.com/elmastahsin/focusblocker",
+      visibility: "public"
     },
     {
-      title: "UNO Benzeri Çok Oyunculu Oyun Motoru",
-      description: "Çekirdek oyun mantığını, liderlik tablosunu ve oturum güvenliğini sağlayan JWT tabanlı kimlik doğrulama mimarisini içeren gerçek zamanlı çok oyunculu kart oyunu sistemi.",
-      techStack: ["Java", "Spring Boot", "JavaFX", "JWT", "REST APIs"],
-      keyImpact: "Gerçek zamanlı çok oyunculu durum yönetimi ve güvenli JWT doğrulama altyapısı kuruldu.",
-      githubLink: "https://github.com/elmastahsin/CENG453_20242_Group3_frontend"
-    },
-    {
-      title: "Varlık (Finans ve Varlık Takip Platformu)",
-      description: "Çok kategorili varlık yönetimi ve gerçek zamanlı finansal takip için tasarlanmış çapraz platform finans takip uygulaması.",
-      techStack: ["Java", "Spring Boot", "React Native", "PostgreSQL", "REST APIs"],
-      keyImpact: "Çoklu para birimi ve finans takibi sunan mobil ve backend mimarisi sağlandı.",
-      githubLink: "https://github.com/elmastahsin",
-      liveLink: "https://varlik.tahsinelmas.com"
-    },
-    {
-      title: "MTTR Tahminleme Sistemi (ML for Electrical Utilities)",
-      description: "Elektrik altyapı şebekelerinde Ortalama Onarım Süresini (MTTR) tahmin etmek için geliştirilmiş makine öğrenmesi hattı.",
-      techStack: ["Python", "Machine Learning", "Scikit-Learn", "SQL", "Pandas"],
-      keyImpact: "Elektrik şebekeleri için kestirimci bakım ve arıza giderme analizlerini optimize etti.",
-      githubLink: "https://github.com/elmastahsin"
+      title: "LinguaFill – Yerelleştirilmiş Form Doldurucu",
+      description: "Formları Türkçe, İngilizce veya Almanca tek tutarlı bir sahte kişiyle dolduran Chrome eklentisi: algoritmaya uygun T.C. kimlik no, vergi no, IBAN ve Luhn test kartları dahil.",
+      techStack: [
+        "JavaScript",
+        "Chrome Extension (MV3)"
+      ],
+      keyImpact: "Rastgele verinin doğrulamadan geçemediği yerel formlarda test süresini kısaltır.",
+      githubLink: "https://github.com/elmastahsin/fake-filler-extension",
+      visibility: "public"
     }
   ],
   experience: [
     {
       company: "IT KRAFT",
-      role: "Yazılım Geliştirici & Backend Mühendisi",
+      role: "Yazılım Geliştirici & Teknik Eğitim Uzmanı",
       location: "Ankara, Türkiye",
       dateRange: "Eylül 2024 - Günümüz",
       responsibilities: [
@@ -418,13 +585,14 @@ export const profileDataTr: ProfileData = {
       title: "METU-CENG Demo Day 2025 – 5.lik Ödülü",
       issuer: "Orta Doğu Teknik Üniversitesi (METU / ODTÜ)",
       date: "2025",
-      description: "Gurme Restoran Öneri Platformu ile 35 mühendislik projesi arasında 5.lik derecesi elde edildi."
+      description: "Gurme Restoran Öneri Platformu ile 35 mühendislik projesi arasında 5. oldu."
     },
     {
-      title: "Java Backend & Bulut Mikroservisleri Uzmanlığı",
-      issuer: "Spring, AWS & Docker Teknik Ekosistemleri",
-      date: "2024",
-      description: "Spring Framework, Mikroservisler, Kafka, Docker, Keycloak ve AWS dağıtımları üzerine uzmanlık."
+      title: "Machine Learning Specialization",
+      issuer: "DeepLearning.AI & Stanford Online",
+      date: "2026",
+      url: "https://coursera.org/verify/specialization/KPJWRO524IAA",
+      description: "Denetimli öğrenme, gelişmiş öğrenme algoritmaları, denetimsiz öğrenme, öneri sistemleri ve pekiştirmeli öğrenmeyi kapsayan 3 kurslu programı tamamladı."
     }
   ],
   languages: ["Türkçe (Ana Dil)", "İngilizce (Profesyonel / Akıcı)"]
