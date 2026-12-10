@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Button from "../ui/Button";
 import { ChevronRight } from "lucide-react";
 import { useProfile } from "../ProfileContext";
@@ -14,6 +14,23 @@ export default function Hero() {
   const { language } = useLanguage();
   const t = translations[language].buttons;
   const sectionRef = useRef<HTMLElement>(null);
+  const [time, setTime] = useState<string | null>(null);
+
+  // Set after mount so server and client HTML match; minute precision is enough.
+  useEffect(() => {
+    const format = () =>
+      new Intl.DateTimeFormat("tr-TR", { timeZone: "Europe/Istanbul", hour: "2-digit", minute: "2-digit" }).format(new Date());
+    const tick = () => setTime(format());
+    const first = setTimeout(tick, 0);
+    const timer = setInterval(tick, 15_000);
+    return () => {
+      clearTimeout(first);
+      clearInterval(timer);
+    };
+  }, []);
+
+  const now = profile.experience[0];
+  const tr = language === "tr";
 
   // The headline recedes as the next section slides over it. Progress is written
   // to a CSS variable once per frame; the transform itself is pure CSS.
@@ -48,7 +65,8 @@ export default function Hero() {
       {/* Recede and fade-in live on separate elements: an animation's fill would
           otherwise pin the transform and freeze the scroll effect. */}
       <div className="hero-recede max-w-[1080px] w-full mx-auto text-left">
-        <div className="animate-fade-in">
+        <div className="animate-fade-in lg:grid lg:grid-cols-[minmax(0,1fr)_17rem] lg:items-end lg:gap-16">
+        <div>
         <p className="text-sm md:text-[17px] text-text-secondary mb-5 inline-flex items-center gap-2">
           <span className="w-2 h-2 rounded-full bg-accent-primary" aria-hidden />
           {language === "tr" ? "Yeni fırsatlara açık" : "Open to new opportunities"}
@@ -82,6 +100,35 @@ export default function Hero() {
             </a>
           )}
         </div>
+        </div>
+
+        <aside className="mt-16 hidden border-l border-border-color pl-6 font-mono text-xs leading-relaxed lg:block" aria-label={tr ? "Şu an" : "Now"}>
+          <dl className="space-y-4">
+            <div>
+              <dt className="text-text-tertiary">{"// "}{tr ? "ankara, yerel saat" : "ankara, local time"}</dt>
+              <dd className="text-text-primary tabular-nums">{time ?? "--:--"} <span className="text-text-tertiary">GMT+3</span></dd>
+            </div>
+            {now && (
+              <div>
+                <dt className="text-text-tertiary">{"// "}{tr ? "şu an" : "now"}</dt>
+                <dd className="text-text-primary">{now.role} @ {now.company}</dd>
+              </div>
+            )}
+            {profile.about.interests[0] && (
+              <div>
+                <dt className="text-text-tertiary">{"// "}{tr ? "odak" : "focus"}</dt>
+                <dd className="text-text-primary">{profile.about.interests[0]}</dd>
+              </div>
+            )}
+            <div>
+              <dt className="text-text-tertiary">{"// "}{tr ? "stack" : "stack"}</dt>
+              <dd className="text-text-primary">
+                {["Java", "Spring", "Kafka", "PostgreSQL", "Docker", "AWS", "Swift"].join(" · ")}
+                <span className="cursor-blink ml-1 text-accent-primary" aria-hidden>▍</span>
+              </dd>
+            </div>
+          </dl>
+        </aside>
         </div>
       </div>
     </section>

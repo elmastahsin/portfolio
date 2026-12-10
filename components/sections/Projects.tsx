@@ -2,81 +2,93 @@
 
 import React from "react";
 import Section from "../ui/Section";
-import Reveal from "../ui/Reveal";
 import { useProfile } from "../ProfileContext";
 import { useLanguage } from "../LanguageContext";
 import { translations } from "@/data/profile";
-import { ArrowUpRight, Lock } from "lucide-react";
+import { ArrowUpRight, Lock, Plus } from "lucide-react";
 
-function TileLink({ href, external = true, children }: { href: string; external?: boolean; children: React.ReactNode }) {
+function RowLink({ href, external = true, children }: { href: string; external?: boolean; children: React.ReactNode }) {
   return (
     <a
       href={href}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className="group inline-flex items-center gap-0.5 text-[15px] text-accent-primary hover:underline underline-offset-4"
+      className="group/link inline-flex items-center gap-0.5 text-[15px] text-accent-primary hover:underline underline-offset-4"
     >
       {children}
-      <ArrowUpRight size={15} className="press-motion group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+      <ArrowUpRight size={15} className="press-motion group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5" />
     </a>
   );
 }
 
+// Projects read as an index: one scannable row each, details open in place.
 export default function Projects() {
   const { profile } = useProfile();
   const { projects } = profile;
   const { language } = useLanguage();
   const tSections = translations[language].sections;
+  const tr = language === "tr";
 
   return (
     <Section id="projects" title={tSections.projectsTitle} subtitle={tSections.projectsSubtitle}>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-        {projects.map((project, idx) => (
-          <Reveal key={project.title} delay={(idx % 2) * 80} className="flex">
-                        <article className="press-motion flex flex-1 flex-col rounded-xl border border-border-color bg-bg-secondary p-7 md:p-8 hover:border-text-tertiary">
-              <div className="flex items-center justify-between gap-4 font-mono text-xs text-text-tertiary">
-                <span>{String(idx + 1).padStart(2, "0")}</span>
-                {project.visibility === "private" ? (
-                  <span className="inline-flex items-center gap-1.5">
-                    <Lock size={12} aria-hidden />
-                    {language === "tr" ? "Özel repo" : "Private repo"}
+      <ol className="border-b border-border-color">
+        {projects.map((project, idx) => {
+          const isPrivate = project.visibility === "private";
+          const [name, ...rest] = project.title.split(" – ");
+          const visibility = (
+            <span className="inline-flex items-center gap-1.5">
+              {isPrivate && <Lock size={11} aria-hidden />}
+              {isPrivate ? (tr ? "Özel repo" : "Private repo") : tr ? "Açık kaynak" : "Open source"}
+            </span>
+          );
+
+          return (
+            <li key={project.title} className="border-t border-border-color">
+              <details className="group" open={idx === 0}>
+                <summary className="grid cursor-pointer list-none grid-cols-[2.25rem_minmax(0,1fr)_1.25rem] items-baseline gap-x-4 py-6 md:grid-cols-[3rem_minmax(0,1fr)_7.5rem_1.25rem] md:py-7 [&::-webkit-details-marker]:hidden">
+                  <span className="font-mono text-xs text-text-tertiary press-motion group-hover:text-accent-primary">
+                    {String(idx + 1).padStart(2, "0")}
                   </span>
-                ) : (
-                  <span>{language === "tr" ? "Açık kaynak" : "Open source"}</span>
-                )}
-              </div>
+                  <span>
+                    <span className="block font-display text-[24px] md:text-[30px] leading-[1.1] text-text-primary press-motion group-hover:text-accent-primary">
+                      {name}
+                      {rest.length > 0 && (
+                        <span className="text-text-tertiary"> — {rest.join(" – ")}</span>
+                      )}
+                    </span>
+                    <span className="mt-2 block text-[15px] leading-relaxed text-text-secondary">{project.keyImpact}</span>
+                    <span className="mt-2 block font-mono text-xs text-text-tertiary md:hidden">{visibility}</span>
+                  </span>
+                  <span className="hidden font-mono text-xs text-text-tertiary md:block">{visibility}</span>
+                  <Plus
+                    size={18}
+                    aria-hidden
+                    className="self-center text-text-tertiary transition-[rotate] duration-300 ease-settle group-open:rotate-45"
+                  />
+                </summary>
 
-              <h3 className="mt-5 font-display font-medium text-[26px] leading-[1.15] text-text-primary">
-                {project.title}
-              </h3>
-
-              <p className="mt-4 text-[16px] leading-relaxed text-text-secondary">
-                {project.description}
-              </p>
-
-              <p className="mt-4 border-l-2 border-accent-primary pl-3 text-[15px] leading-relaxed text-text-primary">
-                {project.keyImpact}
-              </p>
-
-              <p className="mt-6 font-mono text-xs leading-relaxed text-text-tertiary">{project.techStack.join(" / ")}</p>
-
-              <div className="mt-auto pt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
-                {project.liveLink && (
-                  <TileLink href={project.liveLink}>{language === "tr" ? "Canlı gör" : "Visit"}</TileLink>
-                )}
-                {/* Private repos never expose a code link, even if one was saved. */}
-                {project.githubLink && project.visibility !== "private" && (
-                  <TileLink href={project.githubLink}>{language === "tr" ? "Kodu incele" : "View code"}</TileLink>
-                )}
-                {project.caseStudyLink && (
-                  <TileLink href={project.caseStudyLink} external={false}>
-                    {language === "tr" ? "Detaylar" : "Case study"}
-                  </TileLink>
-                )}
-              </div>
-            </article>
-          </Reveal>
-        ))}
-      </div>
+                <div className="grid gap-6 pb-8 md:grid-cols-[minmax(0,1fr)_14rem] md:gap-12 md:pl-[4rem] md:pr-[2.5rem]">
+                  <p className="text-[16px] leading-relaxed text-text-secondary">{project.description}</p>
+                  <div className="flex flex-col gap-5">
+                    <p className="font-mono text-xs leading-relaxed text-text-tertiary">{project.techStack.join(" / ")}</p>
+                    <div className="flex flex-wrap gap-x-6 gap-y-2">
+                      {project.liveLink && <RowLink href={project.liveLink}>{tr ? "Canlı gör" : "Visit"}</RowLink>}
+                      {/* Private repos never expose a code link, even if one was saved. */}
+                      {project.githubLink && !isPrivate && (
+                        <RowLink href={project.githubLink}>{tr ? "Kodu incele" : "View code"}</RowLink>
+                      )}
+                      {project.caseStudyLink && (
+                        <RowLink href={project.caseStudyLink} external={false}>
+                          {tr ? "Detaylar" : "Case study"}
+                        </RowLink>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </details>
+            </li>
+          );
+        })}
+      </ol>
     </Section>
   );
 }
