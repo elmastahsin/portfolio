@@ -80,3 +80,5 @@
     to { opacity: 1; transform: none; }
   }
 }
+
+html:has(.project-gallery[open]) { overflow: hidden; }

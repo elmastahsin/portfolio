@@ -6,7 +6,7 @@ import Section from "../ui/Section";
 import { RestaurantDemo, ReminderDemo } from "./ProjectDemo";
 import { useProfile } from "../ProfileContext";
 import { useLanguage } from "../LanguageContext";
-import { translations } from "@/data/profile";
+import { profileDataEn, translations, type Project } from "@/data/profile";
 import { ArrowUpRight, Lock, MousePointerClick, Plus } from "lucide-react";
 
 const demos = new Map([
@@ -27,7 +27,25 @@ function RowLink({ href, external = true, children }: { href: string; external?:
   );
 }
 
-// Projects read as an index: one scannable row each, details open in place.
+function galleryProjects(projects: Project[]) {
+  // The original SQLite seed predates the gallery and uses different project titles.
+  const legacyTitles = [
+    "Gurme Restaurant Recommendation App",
+    "Varlık (Wealth & Asset Tracking Platform)",
+    "Todo Pay – Credit Card Statement Processing & Payment Reminder App",
+  ];
+  if (legacyTitles.every(title => projects.some(p => p.title === title))) {
+    const others = projects.filter(p => !legacyTitles.includes(p.title));
+    const missing = profileDataEn.projects.filter(entry => {
+      const name = entry.title.split(" – ")[0];
+      return !others.some(p => p.title.split(" – ")[0] === name);
+    });
+    projects = [...missing, ...others];
+  }
+  const office = projects.find(p => p.title.startsWith("The Office – "));
+  return office ? [office, ...projects.filter(p => p !== office)] : projects;
+}
+
 export default function Projects() {
   const { profile } = useProfile();
   const { projects } = profile;
@@ -38,10 +56,14 @@ export default function Projects() {
   return (
     <Section id="projects" title={tSections.projectsTitle} subtitle={tSections.projectsSubtitle}>
       <ol className="border-b border-border-color">
-        {projects.map((project, idx) => {
+        {galleryProjects(projects).map((project, idx) => {
           const isPrivate = project.visibility === "private";
           const [name, ...rest] = project.title.split(" – ");
           const Demo = demos.get(name.trim());
+          const compact = ["DisplayDeck", "Spine", "FocusBlocker"].includes(name);
+          const columns = compact ? "lg:grid-cols-[25rem_1fr]" : name === "The Office"
+            ? "lg:grid-cols-[minmax(0,1fr)_18rem]"
+            : "lg:grid-cols-[minmax(0,1fr)_20rem]";
           const visibility = (
             <span className="inline-flex items-center gap-1.5">
               {isPrivate && <Lock size={11} aria-hidden />}
@@ -51,7 +73,7 @@ export default function Projects() {
 
           return (
             <li key={project.title} className="border-t border-border-color">
-              <details className="group" open={idx === 0}>
+              <details className="group scroll-mt-16" open={idx === 0}>
                 <summary className="grid cursor-pointer list-none grid-cols-[2.25rem_minmax(0,1fr)_1.25rem] items-start gap-x-4 py-6 md:grid-cols-[3rem_minmax(0,1fr)_7.5rem_1.25rem] md:py-7 [&::-webkit-details-marker]:hidden">
                   <span className="self-start mt-1">
                     <ProjectIcon name={name.trim()} number={idx + 1} />
@@ -82,13 +104,11 @@ export default function Projects() {
                   />
                 </summary>
 
-                <div className="grid gap-6 pb-8 md:grid-cols-[minmax(0,1fr)_14rem] md:gap-12 md:pl-[4rem] md:pr-[2.5rem]">
-                  <div className="grid content-start gap-5">
+                <div className={`grid items-start gap-6 pb-8 lg:gap-10 ${columns}`}>
+                  <ProjectPreview name={name.trim()} tr={tr} />
+                  <div className="grid content-start gap-5 only:col-span-full">
                     <p className="text-[16px] leading-relaxed text-text-secondary">{project.description}</p>
                     {Demo && <Demo tr={tr} />}
-                  </div>
-                  <div className="flex flex-col gap-5">
-                    <ProjectPreview name={name.trim()} tr={tr} />
                     <p className="font-mono text-xs leading-relaxed text-text-tertiary">{project.techStack.join(" / ")}</p>
                     <div className="flex flex-wrap gap-x-6 gap-y-2">
                       {project.liveLink && <RowLink href={project.liveLink}>{tr ? "Canlı gör" : "Visit"}</RowLink>}
