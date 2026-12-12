@@ -77,13 +77,6 @@ export async function generateMetadata(): Promise<Metadata> {
       description: profile.tagline,
       images: ["/og-image.png"]
     },
-    icons: {
-      icon: [
-        { url: "/icon.svg", type: "image/svg+xml" },
-        { url: "/favicon.ico" }
-      ],
-      apple: "/icon.svg"
-    }
   };
 }
 
