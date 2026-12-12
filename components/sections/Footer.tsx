@@ -20,8 +20,8 @@ export default function Footer() {
   ].filter((link): link is { label: string; href: string } => Boolean(link.href));
 
   return (
-    <footer className="border-t border-border-color px-6 py-10 text-xs text-text-secondary">
-      <div className="max-w-[1080px] mx-auto flex flex-col-reverse md:flex-row md:items-center justify-between gap-4 border-t border-border-color pt-5">
+    <footer className="border-t border-border-color px-6 py-8 text-xs text-text-secondary">
+      <div className="max-w-[1152px] mx-auto flex flex-col-reverse md:flex-row md:items-center justify-between gap-4">
         <p>
           &copy; {currentYear} {profile.name}. {language === "tr" ? "Tüm hakları saklıdır." : "All rights reserved."}
         </p>

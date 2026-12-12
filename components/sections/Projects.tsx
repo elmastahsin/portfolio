@@ -1,94 +1,92 @@
 "use client";
 
-import React from "react";
 import Section from "../ui/Section";
 import { useProfile } from "../ProfileContext";
 import { useLanguage } from "../LanguageContext";
-import { translations } from "@/data/profile";
-import { ArrowUpRight, Lock, Plus } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Code2, Lock } from "lucide-react";
 
-function RowLink({ href, external = true, children }: { href: string; external?: boolean; children: React.ReactNode }) {
+function ProjectLink({ href, external = true, children }: { href: string; external?: boolean; children: React.ReactNode }) {
   return (
     <a
       href={href}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className="group/link inline-flex items-center gap-0.5 text-[15px] text-accent-primary hover:underline underline-offset-4"
+      className="inline-flex items-center gap-1 text-sm font-medium text-accent-primary hover:underline underline-offset-4"
     >
       {children}
-      <ArrowUpRight size={15} className="press-motion group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5" />
+      <ArrowUpRight size={15} aria-hidden="true" />
     </a>
   );
 }
 
-// Projects read as an index: one scannable row each, details open in place.
 export default function Projects() {
   const { profile } = useProfile();
-  const { projects } = profile;
   const { language } = useLanguage();
-  const tSections = translations[language].sections;
   const tr = language === "tr";
+  const { projects, socials } = profile;
+
+  if (!projects.length) return null;
 
   return (
-    <Section id="projects" title={tSections.projectsTitle} subtitle={tSections.projectsSubtitle}>
-      <ol className="border-b border-border-color">
-        {projects.map((project, idx) => {
+    <Section id="projects" title={tr ? "Projeler" : "Projects"}>
+      <div className="grid gap-4 md:grid-cols-2">
+        {projects.map((project) => {
           const isPrivate = project.visibility === "private";
-          const [name, ...rest] = project.title.split(" – ");
-          const visibility = (
-            <span className="inline-flex items-center gap-1.5">
-              {isPrivate && <Lock size={11} aria-hidden />}
-              {isPrivate ? (tr ? "Özel repo" : "Private repo") : tr ? "Açık kaynak" : "Open source"}
-            </span>
-          );
+          const [name, ...descriptor] = project.title.split(" – ");
+          const publicCode = !isPrivate && project.githubLink;
+          const hasLinks = project.liveLink || publicCode || project.caseStudyLink;
+          const VisibilityIcon = isPrivate ? Lock : Code2;
 
           return (
-            <li key={project.title} className="border-t border-border-color">
-              <details className="group" open={idx === 0}>
-                <summary className="grid cursor-pointer list-none grid-cols-[2.25rem_minmax(0,1fr)_1.25rem] items-baseline gap-x-4 py-6 md:grid-cols-[3rem_minmax(0,1fr)_7.5rem_1.25rem] md:py-7 [&::-webkit-details-marker]:hidden">
-                  <span className="font-mono text-xs text-text-tertiary press-motion group-hover:text-accent-primary">
-                    {String(idx + 1).padStart(2, "0")}
-                  </span>
-                  <span>
-                    <span className="block font-display text-[24px] md:text-[30px] leading-[1.1] text-text-primary press-motion group-hover:text-accent-primary">
-                      {name}
-                      {rest.length > 0 && (
-                        <span className="text-text-tertiary"> — {rest.join(" – ")}</span>
-                      )}
-                    </span>
-                    <span className="mt-2 block text-[15px] leading-relaxed text-text-secondary">{project.keyImpact}</span>
-                    <span className="mt-2 block font-mono text-xs text-text-tertiary md:hidden">{visibility}</span>
-                  </span>
-                  <span className="hidden font-mono text-xs text-text-tertiary md:block">{visibility}</span>
-                  <Plus
-                    size={18}
-                    aria-hidden
-                    className="self-center text-text-tertiary transition-[rotate] duration-300 ease-settle group-open:rotate-45"
-                  />
-                </summary>
+            <article key={project.title} className="portfolio-project">
+              <div className="mb-4 flex items-center justify-between gap-4">
+                {project.techStack[0] && <span className="portfolio-project-tech">{project.techStack[0]}</span>}
+                <span className="ml-auto inline-flex items-center gap-1.5 text-xs text-text-secondary">
+                  <VisibilityIcon size={14} aria-hidden="true" />
+                  {isPrivate ? (tr ? "Özel depo" : "Private repo") : (tr ? "Açık kaynak" : "Open source")}
+                </span>
+              </div>
+              <h3 className="text-[1.6rem] font-semibold leading-tight tracking-tight text-text-primary">{name || project.title}</h3>
+              {descriptor.length > 0 && (
+                <p className="mt-1 text-sm font-medium text-text-primary">{descriptor.join(" – ")}</p>
+              )}
+              {project.keyImpact && <p className="mt-3 text-sm leading-relaxed text-text-secondary">{project.keyImpact}</p>}
 
-                <div className="grid gap-6 pb-8 md:grid-cols-[minmax(0,1fr)_14rem] md:gap-12 md:pl-[4rem] md:pr-[2.5rem]">
-                  <p className="text-[16px] leading-relaxed text-text-secondary">{project.description}</p>
-                  <div className="flex flex-col gap-5">
-                    <p className="font-mono text-xs leading-relaxed text-text-tertiary">{project.techStack.join(" / ")}</p>
-                    <div className="flex flex-wrap gap-x-6 gap-y-2">
-                      {project.liveLink && <RowLink href={project.liveLink}>{tr ? "Canlı gör" : "Visit"}</RowLink>}
-                      {/* Private repos never expose a code link, even if one was saved. */}
-                      {project.githubLink && !isPrivate && (
-                        <RowLink href={project.githubLink}>{tr ? "Kodu incele" : "View code"}</RowLink>
-                      )}
-                      {project.caseStudyLink && (
-                        <RowLink href={project.caseStudyLink} external={false}>
-                          {tr ? "Detaylar" : "Case study"}
-                        </RowLink>
-                      )}
-                    </div>
+              <div className="mt-auto pt-5">
+                {hasLinks && (
+                  <div className="flex flex-wrap gap-x-5 gap-y-2 pb-4">
+                    {project.liveLink && <ProjectLink href={project.liveLink}>{tr ? "Canlı gör" : "Visit project"}</ProjectLink>}
+                    {publicCode && <ProjectLink href={publicCode}>{tr ? "Kodu incele" : "View code"}</ProjectLink>}
+                    {project.caseStudyLink && (
+                      <ProjectLink href={project.caseStudyLink} external={false}>
+                        {tr ? "Proje incelemesi" : "Case study"}
+                      </ProjectLink>
+                    )}
                   </div>
-                </div>
-              </details>
-            </li>
+                )}
+                <details className="group border-t border-border-color">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-3 pt-3 text-sm font-medium text-text-secondary hover:text-text-primary [&::-webkit-details-marker]:hidden">
+                    {tr ? "Proje ayrıntıları" : "Project details"}
+                    <ChevronDown size={17} aria-hidden="true" className="transition-transform group-open:rotate-180" />
+                  </summary>
+                  <p className="mt-3 text-sm leading-relaxed text-text-secondary">{project.description}</p>
+                  {project.techStack.length > 0 && (
+                    <ul className="mt-3 flex flex-wrap gap-1.5">
+                      {project.techStack.map((tech, index) => (
+                        <li key={`${tech}-${index}`} className="rounded-full bg-bg-tertiary px-2.5 py-1 text-xs text-text-secondary">{tech}</li>
+                      ))}
+                    </ul>
+                  )}
+                </details>
+              </div>
+            </article>
           );
         })}
-      </ol>
+      </div>
+      {socials.github && (
+        <p className="mt-6">
+          <ProjectLink href={socials.github}>{tr ? "GitHub profili" : "GitHub profile"}</ProjectLink>
+        </p>
+      )}
     </Section>
   );
 }

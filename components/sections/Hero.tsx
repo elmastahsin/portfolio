@@ -1,26 +1,26 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
-import Button from "../ui/Button";
-import { ChevronRight } from "lucide-react";
+import { useEffect, useState } from "react";
+import Image from "next/image";
+import { ArrowDown, ArrowUpRight, MapPin } from "lucide-react";
 import { useProfile } from "../ProfileContext";
 import { useLanguage } from "../LanguageContext";
 import { translations } from "@/data/profile";
-import { scrollToSection } from "@/lib/scroll";
-import { prefersReducedMotion } from "@/lib/spring";
 
 export default function Hero() {
   const { profile } = useProfile();
   const { language } = useLanguage();
   const t = translations[language].buttons;
-  const sectionRef = useRef<HTMLElement>(null);
-  const [time, setTime] = useState<string | null>(null);
+  const tr = language === "tr";
+  const [time, setTime] = useState<string>();
 
-  // Set after mount so server and client HTML match; minute precision is enough.
   useEffect(() => {
-    const format = () =>
-      new Intl.DateTimeFormat("tr-TR", { timeZone: "Europe/Istanbul", hour: "2-digit", minute: "2-digit" }).format(new Date());
-    const tick = () => setTime(format());
+    const formatter = new Intl.DateTimeFormat("tr-TR", {
+      timeZone: "Europe/Istanbul",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+    const tick = () => setTime(formatter.format(new Date()));
     const first = setTimeout(tick, 0);
     const timer = setInterval(tick, 15_000);
     return () => {
@@ -29,106 +29,65 @@ export default function Hero() {
     };
   }, []);
 
-  const now = profile.experience[0];
-  const tr = language === "tr";
-
-  // The headline recedes as the next section slides over it. Progress is written
-  // to a CSS variable once per frame; the transform itself is pure CSS.
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section || prefersReducedMotion()) return;
-
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const progress = Math.min(Math.max(window.scrollY / (section.offsetHeight * 0.7), 0), 1);
-      section.style.setProperty("--hero-progress", progress.toFixed(3));
-    };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      if (frame) cancelAnimationFrame(frame);
-    };
-  }, []);
-
   return (
-    <section
-      id="home"
-      ref={sectionRef}
-      className="relative min-h-[88svh] flex items-center justify-center px-6 pt-12 overflow-hidden"
-    >
-      {/* Recede and fade-in live on separate elements: an animation's fill would
-          otherwise pin the transform and freeze the scroll effect. */}
-      <div className="hero-recede max-w-[1080px] w-full mx-auto text-left">
-        <div className="animate-fade-in lg:grid lg:grid-cols-[minmax(0,1fr)_17rem] lg:items-end lg:gap-16">
-        <div>
-        <p className="text-sm md:text-[17px] text-text-secondary mb-5 inline-flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-accent-primary" aria-hidden />
-          {language === "tr" ? "Yeni fırsatlara açık" : "Open to new opportunities"}
-        </p>
+    <section id="home" className="portfolio-hero scroll-mt-16 px-6">
+      <div className="portfolio-width portfolio-hero-grid animate-fade-in">
+        <div className="min-w-0">
+          <p className="mb-6 inline-flex items-center gap-2.5 text-sm font-medium text-text-secondary">
+            <span className="portfolio-status-dot" aria-hidden="true" />
+            {tr ? "Yeni fırsatlara açık" : "Open to new opportunities"}
+          </p>
+          <h1 className="portfolio-hero-name">{profile.name}</h1>
+          <p className="portfolio-hero-role">{profile.title}</p>
+          <p className="mt-5 max-w-[44ch] text-base leading-relaxed text-text-secondary sm:text-lg">
+            {profile.tagline}
+          </p>
 
-        <h1 className="font-display font-semibold text-text-primary text-[clamp(3rem,1.6rem+7vw,7.5rem)] leading-[1.02] tracking-[-0.035em]">
-          {profile.name}
-        </h1>
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            {profile.projects.length > 0 && (
+              <a className="portfolio-action portfolio-action-primary press-motion" href="#projects">
+                {tr ? "Projeleri gör" : "Explore projects"}
+                <ArrowDown size={17} aria-hidden="true" />
+              </a>
+            )}
+            {profile.cvUrl && (
+              <a
+                href={profile.cvUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="portfolio-action press-motion"
+              >
+                {t.downloadCv}
+                <ArrowUpRight size={17} aria-hidden="true" />
+              </a>
+            )}
+          </div>
+        </div>
 
-        <p className="mt-4 font-display italic text-text-secondary text-[clamp(1.375rem,1.1rem+1.4vw,2.5rem)] leading-tight tracking-[-0.02em]">
-          {profile.title}
-        </p>
-
-        <p className="mt-6 max-w-2xl text-[17px] md:text-[19px] leading-relaxed text-text-secondary">
-          {profile.tagline}
-        </p>
-
-        <div className="mt-10 flex flex-wrap items-center justify-start gap-x-8 gap-y-4">
-          <Button size="lg" onClick={() => scrollToSection("projects")}>
-            {language === "tr" ? "Projeleri gör" : "See projects"}
-          </Button>
-          {profile.cvUrl && (
-            <a
-              href={profile.cvUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center text-[17px] text-accent-primary hover:underline"
-            >
-              {t.downloadCv}
-              <ChevronRight size={18} className="press-motion group-hover:translate-x-0.5" />
-            </a>
+        <div className="portfolio-hero-card">
+          <div className="portfolio-hero-art">
+            <Image
+              src="/backend-sculpture.webp"
+              alt=""
+              fill
+              sizes="(min-width: 1200px) 460px, (min-width: 900px) 40vw, calc(100vw - 48px)"
+              loading="eager"
+              fetchPriority="high"
+            />
+          </div>
+          {profile.location && (
+            <div className="portfolio-hero-caption">
+              <span className="inline-flex min-w-0 items-center gap-2">
+                <MapPin size={16} className="shrink-0 text-accent-primary" aria-hidden="true" />
+                {profile.location}
+              </span>
+              {time && (
+                <time dateTime={`${time}+03:00`} className="whitespace-nowrap font-mono text-xs tabular-nums">
+                  {time} GMT+3
+                </time>
+              )}
+            </div>
           )}
-        </div>
-        </div>
-
-        <aside className="mt-16 hidden border-l border-border-color pl-6 font-mono text-xs leading-relaxed lg:block" aria-label={tr ? "Şu an" : "Now"}>
-          <dl className="space-y-4">
-            <div>
-              <dt className="text-text-tertiary">{"// "}{tr ? "ankara, yerel saat" : "ankara, local time"}</dt>
-              <dd className="text-text-primary tabular-nums">{time ?? "--:--"} <span className="text-text-tertiary">GMT+3</span></dd>
-            </div>
-            {now && (
-              <div>
-                <dt className="text-text-tertiary">{"// "}{tr ? "şu an" : "now"}</dt>
-                <dd className="text-text-primary">{now.role} @ {now.company}</dd>
-              </div>
-            )}
-            {profile.about.interests[0] && (
-              <div>
-                <dt className="text-text-tertiary">{"// "}{tr ? "odak" : "focus"}</dt>
-                <dd className="text-text-primary">{profile.about.interests[0]}</dd>
-              </div>
-            )}
-            <div>
-              <dt className="text-text-tertiary">{"// "}{tr ? "stack" : "stack"}</dt>
-              <dd className="text-text-primary">
-                {["Java", "Spring", "Kafka", "PostgreSQL", "Docker", "AWS", "Swift"].join(" · ")}
-                <span className="cursor-blink ml-1 text-accent-primary" aria-hidden>▍</span>
-              </dd>
-            </div>
-          </dl>
-        </aside>
         </div>
       </div>
     </section>

@@ -145,6 +145,7 @@ export default function Sheet({ open, onClose, label, children }: SheetProps) {
 
     heightRef.current = element.offsetHeight;
     restoreFocusRef.current = document.activeElement as HTMLElement;
+    element.querySelector<HTMLElement>("button, a[href]")?.focus({ preventScroll: true });
     // Reopening: clear the latch so a later close can run its exit again.
     exitRunningRef.current = false;
 
@@ -165,6 +166,18 @@ export default function Sheet({ open, onClose, label, children }: SheetProps) {
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") onClose();
+      if (event.key !== "Tab") return;
+
+      const controls = sheetRef.current?.querySelectorAll<HTMLElement>("button:not(:disabled), a[href]");
+      if (!controls?.length) return;
+      const first = controls[0];
+      const last = controls[controls.length - 1];
+      const active = document.activeElement;
+
+      if (!sheetRef.current?.contains(active) || active === (event.shiftKey ? first : last)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+      }
     };
     document.addEventListener("keydown", onKeyDown);
 
@@ -174,7 +187,7 @@ export default function Sheet({ open, onClose, label, children }: SheetProps) {
     return () => {
       document.removeEventListener("keydown", onKeyDown);
       document.body.style.overflow = previousOverflow;
-      restoreFocusRef.current?.focus?.();
+      restoreFocusRef.current?.focus({ preventScroll: true });
     };
   }, [mounted, onClose]);
 
@@ -252,7 +265,7 @@ export default function Sheet({ open, onClose, label, children }: SheetProps) {
   if (!mounted) return null;
 
   return (
-    <div className="fixed inset-0 z-50 md:hidden" role="dialog" aria-modal="true" aria-label={label}>
+    <div className="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label={label}>
       {/* Scrim. A modal task dims what is behind it; its opacity is driven by
           the drag, not by a fixed transition. */}
       <div
@@ -265,15 +278,17 @@ export default function Sheet({ open, onClose, label, children }: SheetProps) {
 
       <div
         ref={sheetRef}
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={endDrag}
-        onPointerCancel={endDrag}
-        className="material material-thick material-edge-top absolute bottom-0 left-0 right-0 rounded-t-2xl pb-[env(safe-area-inset-bottom)] touch-none will-change-transform"
+        className="material material-thick material-edge-top absolute bottom-0 left-0 right-0 rounded-t-2xl pb-[env(safe-area-inset-bottom)] max-h-[90dvh] overflow-y-auto overscroll-contain will-change-transform"
         style={{ transform: "translate3d(0, 100%, 0)" }}
       >
         {/* Grab handle. The affordance that says this surface is draggable. */}
-        <div className="flex justify-center pt-3 pb-1">
+        <div
+          className="flex touch-none justify-center pt-4 pb-3"
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={endDrag}
+          onPointerCancel={endDrag}
+        >
           <span className="h-1 w-9 rounded-full bg-text-tertiary/40" aria-hidden="true" />
         </div>
         {children}
