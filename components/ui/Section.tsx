@@ -14,10 +14,10 @@ export default function Section({ id, title, subtitle, tone = "plain", children 
   return (
     <section
       id={id}
-      className={`scroll-mt-20 px-6 py-14 md:py-20 ${tone === "band" ? "bg-bg-tertiary/60 dark:bg-bg-secondary" : ""}`}
+      className={`portfolio-section scroll-mt-16 ${tone === "band" ? "bg-bg-tertiary/60 dark:bg-bg-secondary" : ""}`}
     >
-      <div className="max-w-[1152px] mx-auto">
-        <Reveal as="div" className="mb-7 md:mb-9">
+      <div className="portfolio-width">
+        <Reveal as="div" className="section-title">
           <h2 className="headline max-w-3xl">
             {title}
           </h2>

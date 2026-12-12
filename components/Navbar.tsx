@@ -66,10 +66,11 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="portfolio-header material sticky top-0 z-40 px-6">
+      <header className="portfolio-header sticky top-0 z-40">
         <div className="portfolio-width flex min-h-16 items-center justify-between gap-3">
-          <a href="#home" className="min-w-0 truncate text-base font-semibold tracking-tight text-text-primary">
-            {profile.name}
+          <a href="#home" className="wordmark">
+            <span aria-hidden="true">{profile.name.split(/\s+/).map((part) => part[0]).join("")}<b>.</b></span>
+            <span className="sr-only">{profile.name}</span>
           </a>
 
           <nav className="ml-auto hidden shrink-0 items-center gap-0.5 lg:flex" aria-label={navLabel}>

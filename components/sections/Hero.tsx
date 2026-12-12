@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { ArrowDown, ArrowUpRight, MapPin } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, MapPin } from "lucide-react";
 import { useProfile } from "../ProfileContext";
 import { useLanguage } from "../LanguageContext";
 import { translations } from "@/data/profile";
@@ -29,65 +29,49 @@ export default function Hero() {
     };
   }, []);
 
+  const [first, ...rest] = profile.name.trim().split(/\s+/);
+
   return (
-    <section id="home" className="portfolio-hero scroll-mt-16 px-6">
-      <div className="portfolio-width portfolio-hero-grid animate-fade-in">
-        <div className="min-w-0">
-          <p className="mb-6 inline-flex items-center gap-2.5 text-sm font-medium text-text-secondary">
-            <span className="portfolio-status-dot" aria-hidden="true" />
+    <section id="home" className="cover scroll-mt-16">
+      <Image
+        src="/fiber-loop.webp"
+        alt=""
+        fill
+        sizes="100vw"
+        fetchPriority="high"
+        loading="eager"
+        className="cover-image"
+      />
+      <div className="portfolio-width cover-body">
+        <div className="cover-copy animate-fade-in">
+          <p className="cover-status">
+            <span aria-hidden="true" />
             {tr ? "Yeni fırsatlara açık" : "Open to new opportunities"}
           </p>
-          <h1 className="portfolio-hero-name">{profile.name}</h1>
-          <p className="portfolio-hero-role">{profile.title}</p>
-          <p className="mt-5 max-w-[44ch] text-base leading-relaxed text-text-secondary sm:text-lg">
-            {profile.tagline}
-          </p>
-
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <h1>
+            {first}{" "}
+            <span>{rest.join(" ")}<i aria-hidden="true">.</i></span>
+          </h1>
+          <p className="cover-role">{profile.title}</p>
+          <div className="cover-links">
             {profile.projects.length > 0 && (
-              <a className="portfolio-action portfolio-action-primary press-motion" href="#projects">
-                {tr ? "Projeleri gör" : "Explore projects"}
-                <ArrowDown size={17} aria-hidden="true" />
+              <a href="#projects" className="cover-primary">
+                {tr ? "Projeleri keşfet" : "Explore work"} <ArrowDownRight size={20} />
               </a>
             )}
             {profile.cvUrl && (
-              <a
-                href={profile.cvUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="portfolio-action press-motion"
-              >
-                {t.downloadCv}
-                <ArrowUpRight size={17} aria-hidden="true" />
+              <a href={profile.cvUrl} target="_blank" rel="noopener noreferrer">
+                {t.downloadCv} <ArrowUpRight size={17} />
               </a>
             )}
           </div>
         </div>
-
-        <div className="portfolio-hero-card">
-          <div className="portfolio-hero-art">
-            <Image
-              src="/backend-sculpture.webp"
-              alt=""
-              fill
-              sizes="(min-width: 1200px) 460px, (min-width: 900px) 40vw, calc(100vw - 48px)"
-              loading="eager"
-              fetchPriority="high"
-            />
+        <div className="cover-foot">
+          <span><MapPin size={15} /> {profile.location} {time && <time>{time} GMT+3</time>}</span>
+          <div className="flex gap-5">
+            {profile.socials.github && <a href={profile.socials.github}>GitHub <ArrowUpRight size={15} /></a>}
+            {profile.socials.linkedin && <a href={profile.socials.linkedin}>LinkedIn <ArrowUpRight size={15} /></a>}
           </div>
-          {profile.location && (
-            <div className="portfolio-hero-caption">
-              <span className="inline-flex min-w-0 items-center gap-2">
-                <MapPin size={16} className="shrink-0 text-accent-primary" aria-hidden="true" />
-                {profile.location}
-              </span>
-              {time && (
-                <time dateTime={`${time}+03:00`} className="whitespace-nowrap font-mono text-xs tabular-nums">
-                  {time} GMT+3
-                </time>
-              )}
-            </div>
-          )}
         </div>
       </div>
     </section>
