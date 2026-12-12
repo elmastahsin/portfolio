@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { Menu, Moon, Sun, X } from "lucide-react";
+import { CodeXml, Menu, Moon, Sun, X } from "lucide-react";
 import { useTheme } from "./ThemeContext";
 import { useProfile } from "./ProfileContext";
 import { useLanguage } from "./LanguageContext";
@@ -69,8 +69,8 @@ export default function Navbar() {
       <header className="portfolio-header sticky top-0 z-40">
         <div className="portfolio-width flex min-h-16 items-center justify-between gap-3">
           <a href="#home" className="wordmark">
-            <span aria-hidden="true">{profile.name.split(/\s+/).map((part) => part[0]).join("")}<b>.</b></span>
-            <span className="sr-only">{profile.name}</span>
+            <CodeXml size={23} aria-hidden="true" />
+            <span>{profile.name}</span>
           </a>
 
           <nav className="ml-auto hidden shrink-0 items-center gap-0.5 lg:flex" aria-label={navLabel}>
