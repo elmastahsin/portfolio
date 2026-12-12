@@ -1,21 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
   <defs>
-    <linearGradient id="dusk" x2="0" y2="1">
-      <stop stop-color="#854885"/>
-      <stop offset=".48" stop-color="#f48070"/>
-      <stop offset="1" stop-color="#ffc783"/>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#020617"/>
     </linearGradient>
-    <clipPath id="frame">
-      <rect width="64" height="64" rx="14"/>
-    </clipPath>
+    <linearGradient id="textGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
   </defs>
-  <g clip-path="url(#frame)">
-    <path fill="url(#dusk)" d="M0 0h64v64H0z"/>
-    <circle cx="19" cy="38" r="12" fill="#fff1b0"/>
-    <path fill="#9c5268" d="m0 42 13 4 19-5 12 3 20-7v27H0z"/>
-    <g fill="#1b162c">
-      <path d="M40 5h3v9h-3zM29 24a12.5 12.5 0 0 1 25 0zm-2 3h29l-6 7h-5l2 22H36l2-22h-5z"/>
-      <path d="M0 47l15 4 14-3 17 2 18-6v20H0z"/>
-    </g>
-  </g>
+  <rect width="512" height="512" rx="128" fill="url(#bgGrad)"/>
+  <rect width="500" height="500" x="6" y="6" rx="122" fill="none" stroke="#10b981" stroke-opacity="0.35" stroke-width="12"/>
+  <text x="256" y="335" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-weight="900" font-size="220" letter-spacing="-5">
+    <tspan fill="url(#textGrad)">TE</tspan>
+    <tspan fill="#38bdf8">.</tspan>
+  </text>
 </svg>

@@ -1,3 +1,4 @@
+import React from "react";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/sections/Hero";
 import About from "@/components/sections/About";
@@ -13,20 +14,20 @@ import "./portfolio.css";
 
 export default function Home() {
   return (
-    <div className="portfolio flex grow flex-col">
+    <>
       <Navbar />
-      <main className="grow">
+      <main className="flex-grow">
         <Hero />
-        <Projects />
-        <Experience />
         <About />
         <Skills />
+        <Projects />
+        <Experience />
         <Education />
         <Certifications />
         <BlogSection />
         <Contact />
       </main>
       <Footer />
-    </div>
+    </>
   );
 }
