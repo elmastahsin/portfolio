@@ -1,10 +1,10 @@
 .portfolio {
-  --highlight: #a3c7ff;
-  --paper: #fafbfe;
-  --panel: #eef2f8;
-  --ink: #151a25;
-  --muted: #525c70;
-  --line: #d5dbe6;
+  --highlight: #ffc69b;
+  --paper: #fbf7f0;
+  --panel: #f1ebe4;
+  --ink: #211d2b;
+  --muted: #635b65;
+  --line: #ded5ce;
   --color-bg-primary: var(--paper);
   --color-bg-secondary: var(--paper);
   --color-bg-tertiary: var(--panel);
@@ -32,9 +32,9 @@ html.dark .portfolio {
 .portfolio-header {
   --color-text-primary: white;
   --color-text-secondary: #c5cede;
-  --color-bg-tertiary: #26334a;
+  --color-bg-tertiary: #302a3d;
   --color-border-color: #36435b;
-  background: #101624;
+  background: #121021;
   border-bottom: 1px solid #ffffff24;
   color: white;
 }
@@ -55,21 +55,87 @@ html.dark .portfolio {
 }
 
 .cover {
-  color: #f3f6ff;
-  background-color: #101624;
-  background-image:
-    radial-gradient(ellipse at 77% 45%, #283e6980, transparent 53%),
-    linear-gradient(#ffffff05 1px, transparent 1px),
-    linear-gradient(90deg, #ffffff05 1px, transparent 1px);
-  background-size: cover, 42px 42px, 42px 42px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #121021;
+  color: #fff9ef;
+}
+
+.studio {
+  position: absolute;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  top: 50%;
+  right: 0;
+  translate: 0 -50%;
+}
+
+.studio::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, #121021 0%, #121021da 25%, transparent 57%),
+              linear-gradient(0deg, #100c1ce6, transparent 20%);
 }
 
 .cover-body {
+  position: relative;
+  pointer-events: none;
+  min-height: 54vw;
+  display: flex;
+  flex-direction: column;
+}
+
+.cover-body :is(a, button, dialog, .cover-copy, .cover-foot) { pointer-events: auto; }
+.cover-copy { width: 45%; margin-block: auto; padding-block: 3rem; }
+.spot {
+  position: absolute;
+  z-index: 1;
+  width: 44px;
+  height: 44px;
+  translate: -50% -50%;
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  column-gap: 5%;
-  align-items: center;
-  padding-top: clamp(4rem, 8vw, 8rem);
+  place-content: center;
+  cursor: pointer;
+  border-radius: 50%;
+}
+.monitor { left: 65%; top: 59%; }
+.notebook { left: 70%; top: 80%; }
+.cat { left: 84%; top: 65%; }
+.spot > span {
+  display: grid;
+  place-content: center;
+  width: 32px;
+  height: 32px;
+  background: #22182bc9;
+  border: 1px solid #fff4dcb0;
+  border-radius: 50%;
+  box-shadow: 0 0 0 5px #ffedce1f;
+  color: #fff4df;
+  transition: background .25s, color .25s, scale .25s;
+}
+.spot:is(:hover, :focus-visible) > span {
+  background: #ffe0ba;
+  color: #21192a;
+  scale: 1.13;
+}
+
+.cat-heart {
+  position: absolute;
+  left: 10px;
+  top: -1.2rem;
+  color: #ffa392;
+  filter: drop-shadow(0 2px 4px #30152d);
+  animation: float-heart 1.4s ease-out forwards;
+}
+@keyframes float-heart {
+  from { opacity: 1; translate: 0 0; }
+  to { opacity: 0; translate: 0 -60px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cat-heart { animation: none; }
 }
 
 .cover-status, .cover-foot, .work-body ul, .archive h3 {
@@ -81,41 +147,41 @@ html.dark .portfolio {
   align-items: center;
   gap: .65rem;
   margin-bottom: 1.7rem;
-  color: #addecf;
+  color: #e7dfdb;
 }
 
 .cover-status span {
   width: .5rem;
   height: .5rem;
   border-radius: 50%;
-  background: #74dcbc;
+  background: #a1dcbb;
   box-shadow: 0 0 0 4px #74dcbc19;
 }
 
 .cover h1 {
-  font-size: clamp(3.4rem, 6.55vw, 6rem);
-  line-height: 1.05;
-  font-weight: 680;
-  letter-spacing: -.071em;
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 9.1vw, 10.5rem);
+  font-weight: 430;
+  letter-spacing: -.065em;
+  line-height: .92;
   overflow-wrap: anywhere;
 }
-
-.cover-role {
-  margin-top: 1rem;
-  font-size: clamp(1.1rem, 1.65vw, 1.55rem);
-  letter-spacing: -.035em;
+.cover h1 em {
+  display: block;
   color: var(--highlight);
+  font-weight: 360;
+}
+.cover-role {
+  margin-top: 1.6rem;
+  font-size: clamp(1.05rem, 1.5vw, 1.5rem);
+  line-height: 1.45;
+  letter-spacing: -.025em;
+  color: #eee6e2;
   text-wrap: balance;
+  max-width: 30ch;
 }
 
-.cover-intro {
-  margin-top: 1.2rem;
-  max-width: 46ch;
-  line-height: 1.7;
-  color: #bdc7da;
-}
-
-.cover-links, .cover-foot, .cover-foot span, .cover a, .work-links, .work-links > * {
+.cover-links, .cover-foot, .cover-foot span, .cover a:not(.spot), .work-links, .work-links > * {
   display: flex;
   align-items: center;
   gap: .5rem;
@@ -133,25 +199,40 @@ html.dark .portfolio {
   background: var(--highlight);
   color: #0e192b;
   padding: .9rem 1.2rem;
-  border-radius: .6rem;
+  border-radius: 50px;
 }
 
 .cover-primary:hover { background: white; }
 .cover a:not(.cover-primary):hover { color: var(--highlight); }
 
 .cover-foot {
-  grid-column: 1 / -1;
   border-top: 1px solid #ffffff29;
-  margin-top: clamp(3rem, 7vw, 7rem);
   padding-block: 1.5rem;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 1rem;
-  color: #ced8ea;
+  color: #f8ede5;
 }
 
+.profile-editor::backdrop { background: #090815aa; backdrop-filter: blur(6px); }
+.editor-title {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  padding: .45rem 1rem;
+  color: white;
+}
+.editor-title button {
+  margin-left: auto;
+  cursor: pointer;
+  padding: .65rem;
+}
 .profile-editor {
-  overflow: hidden;
+  margin: auto;
+  width: min(92vw, 38rem);
+  max-height: 90dvh;
+  color: #f2f3ff;
+  overflow: auto;
   border: 1px solid #394965;
   border-radius: 1rem;
   background: #0d1320;
@@ -217,8 +298,9 @@ html.dark .portfolio {
 .portfolio .headline {
   max-width: none;
   font-size: clamp(2.7rem, 6.2vw, 6rem);
-  letter-spacing: -.075em;
-  font-weight: 750;
+  font-family: var(--font-display);
+  letter-spacing: -.055em;
+  font-weight: 420;
   line-height: 1;
   overflow-wrap: anywhere;
 }
@@ -240,9 +322,10 @@ html.dark .portfolio {
 .feature:nth-of-type(even) .demo { order: 1; }
 .feature h3 {
   font-size: clamp(2.5rem, 4.2vw, 4rem);
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-weight: 440;
   line-height: 1;
-  letter-spacing: -.065em;
+  letter-spacing: -.05em;
 }
 
 .feature-description {
@@ -268,11 +351,11 @@ html.dark .portfolio {
   border-radius: 1.2rem;
   background-size: 22px 22px, cover;
   background-image: radial-gradient(#0002 1px, transparent 1.3px), var(--wash);
-  color: #151a25;
+  color: #211d2b;
 }
 
-.restaurant { --wash: linear-gradient(145deg, #ffcf87, #ff784c); }
-.reminder { --wash: linear-gradient(145deg, #cfbaff, #8585f9); }
+.restaurant { --wash: linear-gradient(145deg, #f6d8ad, #e99b76); }
+.reminder { --wash: linear-gradient(145deg, #d9cfe6, #9589b8); }
 
 .demo-window {
   width: min(100%, 22rem);
@@ -338,18 +421,42 @@ html.dark .portfolio {
 @media (max-width: 850px) {
   .feature, .feature:nth-of-type(even) { grid-template-columns: minmax(0, 1fr); }
   .feature:nth-of-type(even) .demo { order: 0; }
-  .cover-body { grid-template-columns: minmax(0, 1fr); row-gap: 2.5rem; }
-  .cover-foot { margin-top: 0; }
-  .cover h1 { font-size: clamp(2.9rem, 12vw, 5.3rem); }
-  .cover-intro { max-width: 55ch; }
 }
 
-@media (max-width: 640px) {
-  .cover-body { padding-top: 2.8rem; }
+@media (min-width: 851px) and (max-width: 1100px) {
+  .cover-copy { padding-block: 1.7rem; }
+  .cover-status { margin-bottom: 1rem; }
+  .cover-links { margin-top: 1.5rem; }
+  .cover-foot { padding-block: 1rem; }
+}
+
+@media (max-width: 850px) {
+  .cover-body { min-height: 0; }
+  .cover-copy { width: 100%; padding: 2.5rem 0 0; }
+  .cover h1 { font-size: clamp(3rem, 12vw, 6.5rem); }
+  .cover h1 em { display: inline; }
+  .cover-role { margin-top: 1rem; max-width: 100%; }
   .cover-status { margin-bottom: 1.25rem; font-size: .72rem; }
   .cover-links { gap: 1rem; margin-top: 1.25rem; font-size: .83rem; }
   .cover-primary { padding: .8rem 1rem; }
-  .cover-foot { font-size: .71rem; padding-block: 1.2rem; }
+  .cover-foot { margin-top: 75vw; font-size: .71rem; padding-block: 1.2rem; }
+  .studio {
+    width: 157%;
+    top: auto;
+    bottom: 0;
+    translate: 0;
+    right: 0;
+  }
+  .studio::after {
+    background: linear-gradient(180deg, #121021, transparent 24%, transparent 79%, #121021);
+  }
+}
+
+@media (max-width: 640px) {
+  .cover-foot { margin-top: 78vw; }
+  .studio { bottom: 2.3rem; }
+  .cover-foot { border: 0; }
+  .spot > span { width: 28px; height: 28px; }
   .file-bar { font-size: clamp(.62rem, 2.8vw, .78rem); }
   .file-bar button { padding: .85rem 0; justify-content: center; flex: 1; }
   .file-bar svg { display: none; }
