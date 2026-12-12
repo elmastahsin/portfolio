@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ProjectIcon, ProjectPreview } from "./ProjectVisual";
 import Section from "../ui/Section";
 import { RestaurantDemo, ReminderDemo } from "./ProjectDemo";
 import { useProfile } from "../ProfileContext";
@@ -51,9 +52,9 @@ export default function Projects() {
           return (
             <li key={project.title} className="border-t border-border-color">
               <details className="group" open={idx === 0}>
-                <summary className="grid cursor-pointer list-none grid-cols-[2.25rem_minmax(0,1fr)_1.25rem] items-baseline gap-x-4 py-6 md:grid-cols-[3rem_minmax(0,1fr)_7.5rem_1.25rem] md:py-7 [&::-webkit-details-marker]:hidden">
-                  <span className="font-mono text-xs text-text-tertiary press-motion group-hover:text-accent-primary">
-                    {String(idx + 1).padStart(2, "0")}
+                <summary className="grid cursor-pointer list-none grid-cols-[2.25rem_minmax(0,1fr)_1.25rem] items-start gap-x-4 py-6 md:grid-cols-[3rem_minmax(0,1fr)_7.5rem_1.25rem] md:py-7 [&::-webkit-details-marker]:hidden">
+                  <span className="self-start mt-1">
+                    <ProjectIcon name={name.trim()} number={idx + 1} />
                   </span>
                   <span>
                     <span className="block font-display text-[24px] md:text-[30px] leading-[1.1] text-text-primary press-motion group-hover:text-accent-primary">
@@ -87,6 +88,7 @@ export default function Projects() {
                     {Demo && <Demo tr={tr} />}
                   </div>
                   <div className="flex flex-col gap-5">
+                    <ProjectPreview name={name.trim()} tr={tr} />
                     <p className="font-mono text-xs leading-relaxed text-text-tertiary">{project.techStack.join(" / ")}</p>
                     <div className="flex flex-wrap gap-x-6 gap-y-2">
                       {project.liveLink && <RowLink href={project.liveLink}>{tr ? "Canlı gör" : "Visit"}</RowLink>}

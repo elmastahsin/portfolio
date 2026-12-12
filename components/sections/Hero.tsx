@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Button from "../ui/Button";
+import Signature from "./Signature";
 import ProfileRequest from "./ProfileRequest";
 import { ArrowUpRight, ChevronRight } from "lucide-react";
 import { useProfile } from "../ProfileContext";
@@ -66,7 +67,7 @@ export default function Hero() {
       {/* Recede and fade-in live on separate elements: an animation's fill would
           otherwise pin the transform and freeze the scroll effect. */}
       <div className="hero-recede max-w-[1080px] w-full mx-auto text-left">
-        <div className="animate-fade-in lg:grid lg:grid-cols-[minmax(0,1fr)_17rem] lg:items-end lg:gap-16">
+        <div className="animate-fade-in lg:grid lg:grid-cols-[minmax(0,1fr)_34%] lg:items-center lg:gap-12">
         <div>
         <p className="text-sm md:text-[17px] text-text-secondary mb-5 inline-flex items-center gap-2">
           <span className="w-2 h-2 rounded-full bg-accent-primary" aria-hidden />
@@ -77,7 +78,7 @@ export default function Hero() {
           {profile.name}
         </h1>
 
-        <p className="mt-4 font-display italic text-text-secondary text-[clamp(1.375rem,1.1rem+1.4vw,2.5rem)] leading-tight tracking-[-0.02em]">
+        <p className="mt-4 text-balance font-display italic text-text-secondary text-[clamp(1.375rem,1.1rem+1.4vw,2.125rem)] leading-tight tracking-[-0.02em]">
           {profile.title}
         </p>
 
@@ -115,32 +116,12 @@ export default function Hero() {
         )}
         </div>
 
-        <aside className="mt-4 lg:mt-16 lg:border-l lg:border-border-color lg:pl-6 font-mono text-xs leading-relaxed" aria-label={tr ? "Şu an" : "Now"}>
-          <dl className="hidden lg:block space-y-4 mb-6">
-            <div>
-              <dt className="text-text-tertiary">{"// "}{tr ? "ankara, yerel saat" : "ankara, local time"}</dt>
-              <dd className="text-text-primary tabular-nums">{time ?? "--:--"} <span className="text-text-tertiary">GMT+3</span></dd>
-            </div>
-            {now && (
-              <div>
-                <dt className="text-text-tertiary">{"// "}{tr ? "şu an" : "now"}</dt>
-                <dd className="text-text-primary">{now.role} @ {now.company}</dd>
-              </div>
-            )}
-            {profile.about.interests[0] && (
-              <div>
-                <dt className="text-text-tertiary">{"// "}{tr ? "odak" : "focus"}</dt>
-                <dd className="text-text-primary">{profile.about.interests[0]}</dd>
-              </div>
-            )}
-            <div>
-              <dt className="text-text-tertiary">{"// "}{tr ? "stack" : "stack"}</dt>
-              <dd className="text-text-primary">
-                {["Java", "Spring", "Kafka", "PostgreSQL", "Docker", "AWS", "Swift"].join(" · ")}
-                <span className="cursor-blink ml-1 text-accent-primary" aria-hidden>▍</span>
-              </dd>
-            </div>
-          </dl>
+        <aside className="mt-2 lg:mt-0 font-mono text-xs leading-relaxed" aria-label={tr ? "Şu an" : "Now"}>
+          <Signature tr={tr} />
+          <div className="hidden lg:flex justify-between gap-3 border-t border-border-color py-4 text-text-secondary">
+            <span>Ankara · <span className="tabular-nums">{time ?? "--:--"}</span></span>
+            {now && <span>{tr ? "Şu an" : "Now"} @ {now.company}</span>}
+          </div>
           <ProfileRequest tr={tr} />
         </aside>
         </div>
