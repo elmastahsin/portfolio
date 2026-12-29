@@ -22,6 +22,14 @@ const visuals: Record<string, Visual> = {
       { file: "the-office-detail-02.webp", width: 3248, height: 1848, tr: "Gün batımında derleme onayı bekleyen görev", en: "Build approval request at sunset" },
     ],
   },
+  "iPad LED": {
+    icon: "ipad-led-icon.webp",
+    screens: [
+      { file: "ipad-led-cover.png", width: 1632, height: 1224, tr: "Akşam: biten işlerle yükselmiş şehir ve şarkının ışıkları", en: "Evening: the city built by the day's work, under the song's lights" },
+      { file: "ipad-led-day.png", width: 2060, height: 765, tr: "Aynı gün sabah ve akşam (örnek veriyle)", en: "The same day in the morning and the evening (sample data)" },
+      { file: "ipad-led-boxes.webp", width: 2048, height: 1536, tr: "İkinci görünüm: LED kutular", en: "The other view: LED boxes" },
+    ],
+  },
   "Todo Pay": {
     icon: "todo-icon.png",
     screens: [

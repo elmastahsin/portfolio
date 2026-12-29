@@ -236,6 +236,22 @@ export const profileDataEn: ProfileData = {
       visibility: "private"
     },
     {
+      title: "iPad LED – A City That Grows with My Workday",
+      description: "Turns a 2014 iPad mini into an LED-style desk display. Every job I finish with Claude Code adds a floor to a pixel Ankara, a balloon flies as high as the gold price, and each song gets its own northern lights. Data from my Mac arrives end-to-end encrypted.",
+      techStack: [
+        "JavaScript",
+        "Web Workers",
+        "Web Crypto",
+        "Chrome Extension (MV3)",
+        "ntfy"
+      ],
+      keyImpact: "A 2014 iPad stuck on iOS 12 shows my day at a glance, with no app store, no server and no framework.",
+      githubLink: "https://github.com/elmastahsin/ipad-led",
+      liveLink: "https://elmastahsin.github.io/ipad-led/",
+      caseStudyLink: "/blog/old-ipad-led-desk-display",
+      visibility: "public"
+    },
+    {
       title: "Varlık – Wealth & Asset Tracker",
       description: "Tracks gold, foreign currency and crypto holdings in one place, with live prices and portfolio value across asset types.",
       techStack: [
@@ -472,6 +488,22 @@ export const profileDataTr: ProfileData = {
       ],
       keyImpact: "Gömülü terminal, hesap bazlı kota takibi ve tek tıkla oturum devralma tek pencerede.",
       visibility: "private"
+    },
+    {
+      title: "iPad LED – İş Günümle Büyüyen Bir Şehir",
+      description: "2014 model bir iPad mini'yi LED görünümlü masa ekranına çevirir. Claude Code'la bitirdiğim her iş piksel Ankara'ya bir kat ekler, balon altın fiyatıyla yükselip alçalır, her şarkının kendi kuzey ışıkları olur. Mac'ten gelen veri uçtan uca şifrelidir.",
+      techStack: [
+        "JavaScript",
+        "Web Workers",
+        "Web Crypto",
+        "Chrome Extension (MV3)",
+        "ntfy"
+      ],
+      keyImpact: "iOS 12'de kalmış bir iPad günümü tek bakışta gösterir: App Store, sunucu ve framework yok.",
+      githubLink: "https://github.com/elmastahsin/ipad-led",
+      liveLink: "https://elmastahsin.github.io/ipad-led/",
+      caseStudyLink: "/blog/old-ipad-led-desk-display",
+      visibility: "public"
     },
     {
       title: "Varlık – Varlık Takip Uygulaması",
