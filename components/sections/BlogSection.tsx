@@ -4,12 +4,12 @@ import React, { useEffect, useState } from "react";
 import Section from "../ui/Section";
 import Reveal from "../ui/Reveal";
 import { translations } from "@/data/profile";
-import { BlogPost, initialBlogs, localizePost } from "@/data/blogs";
+import { BlogPost, initialBlogs, isPublished, localizePost } from "@/data/blogs";
 import { useLanguage } from "@/components/LanguageContext";
 import { ChevronRight } from "lucide-react";
 
 export default function BlogSection() {
-  const [blogs, setBlogs] = useState<BlogPost[]>(initialBlogs);
+  const [blogs, setBlogs] = useState<BlogPost[]>(initialBlogs.filter(isPublished));
   const { language } = useLanguage();
   const tSections = translations[language].sections;
 
@@ -37,7 +37,7 @@ export default function BlogSection() {
       if (customBlogsStr) {
         try {
           const customBlogs = JSON.parse(customBlogsStr) as BlogPost[];
-          setBlogs([...customBlogs, ...initialBlogs]);
+          setBlogs([...customBlogs, ...initialBlogs.filter(isPublished)]);
         } catch (err) {
           console.error("Failed to parse custom blogs", err);
         }

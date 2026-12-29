@@ -35,6 +35,7 @@ export const initialBlogs: BlogPost[] = [
     readTime: "4 min read",
     coverImage: "/projects/ipad-led-cover.png",
     author: "Tahsin Elmas",
+    status: "draft",
     tags: ["ipad", "pixelart", "javascript", "claudecode"],
     content: `
 <p><img src="/projects/ipad-led-cover.png" alt="A pixel Ankara at night: lit windows, purple northern lights, and a small robot in a red hat at a desk on a roof terrace" width="1632" height="1224" /></p>

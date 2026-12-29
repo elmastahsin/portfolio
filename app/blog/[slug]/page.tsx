@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
-import { BlogPost, initialBlogs, localizePost } from "@/data/blogs";
+import { BlogPost, initialBlogs, isPublished, localizePost } from "@/data/blogs";
 import { useLanguage } from "@/components/LanguageContext";
 import { ChevronLeft, ArrowUp } from "lucide-react";
 
@@ -37,7 +37,7 @@ export default function BlogDetailPage() {
 
     function loadFallback() {
       // Check initialBlogs
-      const foundStatic = initialBlogs.find((b) => b.slug === slug);
+      const foundStatic = initialBlogs.find((b) => b.slug === slug && isPublished(b));
       if (foundStatic) {
         setPost(foundStatic);
         return;
