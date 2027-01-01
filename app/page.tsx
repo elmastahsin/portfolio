@@ -1,33 +1,28 @@
-import React from "react";
-import Navbar from "@/components/Navbar";
+import { Schibsted_Grotesk } from "next/font/google";
 import Hero from "@/components/sections/Hero";
-import About from "@/components/sections/About";
-import Skills from "@/components/sections/Skills";
 import Projects from "@/components/sections/Projects";
 import Experience from "@/components/sections/Experience";
 import Education from "@/components/sections/Education";
-import Certifications from "@/components/sections/Certifications";
+import About from "@/components/sections/About";
 import BlogSection from "@/components/sections/BlogSection";
 import Contact from "@/components/sections/Contact";
 import Footer from "@/components/sections/Footer";
+import HomeMain from "@/components/HomeMain";
 import "./portfolio.css";
+
+const schibsted = Schibsted_Grotesk({ subsets: ["latin", "latin-ext"], display: "swap" });
 
 export default function Home() {
   return (
-    <>
-      <Navbar />
-      <main className="flex-grow">
-        <Hero />
-        <About />
-        <Skills />
-        <Projects />
-        <Experience />
-        <Education />
-        <Certifications />
-        <BlogSection />
-        <Contact />
-      </main>
+    <HomeMain className={`home ${schibsted.className}`}>
+      <Hero />
+      <Projects />
+      <Experience />
+      <Education />
+      <About />
+      <BlogSection />
+      <Contact />
       <Footer />
-    </>
+    </HomeMain>
   );
 }

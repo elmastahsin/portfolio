@@ -2,11 +2,9 @@
 
 import React, { useEffect, useState } from "react";
 import Section from "../ui/Section";
-import Reveal from "../ui/Reveal";
 import { translations } from "@/data/profile";
 import { BlogPost, initialBlogs, isPublished, localizePost } from "@/data/blogs";
 import { useLanguage } from "@/components/LanguageContext";
-import { ChevronRight } from "lucide-react";
 
 export default function BlogSection() {
   const [blogs, setBlogs] = useState<BlogPost[]>(initialBlogs.filter(isPublished));
@@ -50,34 +48,21 @@ export default function BlogSection() {
   }
 
   return (
-    <Section id="blog" title={tSections.blogTitle} subtitle={tSections.blogSubtitle}>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        {blogs.map((original) => localizePost(original, language)).map((post, idx) => (
-          <Reveal key={post.slug} delay={(idx % 3) * 70} className="flex">
-            <a
-              href={`/blog/${post.slug}`}
-              className="press-motion group flex flex-1 flex-col rounded-xl border border-border-color bg-bg-secondary p-8 hover:border-text-tertiary"
-            >
-              <p className="text-sm text-text-secondary">
-                {post.category} · {post.readTime}
-              </p>
-              <h3 className="mt-3 font-display font-semibold text-[24px] leading-[1.15] tracking-[-0.015em] text-text-primary">
-                {post.title}
-              </h3>
-              <p className="mt-3 text-[17px] leading-relaxed text-text-secondary line-clamp-4">
-                {post.summary}
-              </p>
-              <p className="mt-auto pt-8 flex items-center justify-between text-sm text-text-secondary">
-                <span>{post.date}</span>
-                <span className="inline-flex items-center text-[17px] text-accent-primary">
-                  {language === "tr" ? "Oku" : "Read"}
-                  <ChevronRight size={17} className="press-motion group-hover:translate-x-0.5" />
-                </span>
-              </p>
-            </a>
-          </Reveal>
+    <Section id="blog" title={tSections.blogTitle}>
+      <ol className="entries">
+        {blogs.map((original) => localizePost(original, language)).map((post) => (
+          <li key={post.slug}>
+            <div>
+              <p className="quiet">{post.date}</p>
+              <p className="quiet">{post.readTime}</p>
+            </div>
+            <div>
+              <h3><a href={`/blog/${post.slug}`}>{post.title}</a></h3>
+              <p>{post.summary}</p>
+            </div>
+          </li>
         ))}
-      </div>
+      </ol>
     </Section>
   );
 }

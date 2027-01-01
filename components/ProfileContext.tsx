@@ -1,7 +1,7 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useState } from "react";
-import { ProfileData, profileDataEn, profileDataTr } from "@/data/profile";
+import React, { createContext, useContext, useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { ProfileData, profileDataEn, profileDataTr, resolveProfile } from "@/data/profile";
 import { useLanguage } from "@/components/LanguageContext";
 
 interface ProfileContextType {
@@ -16,31 +16,33 @@ interface ProfileProviderProps {
   initialProfile: ProfileData;
 }
 
+function subscribeToProfile(notify: () => void) {
+  window.addEventListener("storage", notify);
+  return () => window.removeEventListener("storage", notify);
+}
+
 export function ProfileProvider({ children, initialProfile }: ProfileProviderProps) {
   const { language } = useLanguage();
-  const [profile, setProfile] = useState<ProfileData>(
-    initialProfile || (language === "tr" ? profileDataTr : profileDataEn)
+  const [edited, setProfile] = useState<ProfileData | null>(null);
+  const saved = useSyncExternalStore(
+    subscribeToProfile,
+    () => localStorage.getItem("custom_profile"),
+    () => null
   );
-
-  useEffect(() => {
-    const saved = localStorage.getItem("custom_profile");
-    if (saved) {
+  const profile = useMemo(() => {
+    let base = edited ?? initialProfile ?? profileDataEn;
+    if (!edited && saved) {
       try {
-        setProfile(JSON.parse(saved));
-        return;
+        base = resolveProfile(JSON.parse(saved));
       } catch (err) {
         console.error("Failed to parse custom profile data", err);
       }
     }
-    if (language === "tr") {
-      // shortcut: Turkish copy is static in data/profile.ts, so admin edits only change English; move it into the DB if TR needs editing from /admin.
-      setProfile(initialProfile
-        ? { ...profileDataTr, email: initialProfile.email, socials: initialProfile.socials, cvUrl: initialProfile.cvUrl, profileImage: initialProfile.profileImage, themeColor: initialProfile.themeColor }
-        : profileDataTr);
-    } else {
-      setProfile(initialProfile || profileDataEn);
-    }
-  }, [language, initialProfile]);
+    if (language === "en") return base;
+    // Only language-independent fields are shared with the Turkish copy.
+    const { email, socials, cvUrl, profileImage, themeColor } = base;
+    return { ...profileDataTr, email, socials, cvUrl, profileImage, themeColor };
+  }, [edited, initialProfile, language, saved]);
 
   useEffect(() => {
     if (!profile) return;

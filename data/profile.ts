@@ -182,7 +182,7 @@ export const profileDataEn: ProfileData = {
   },
   about: {
     bio: "Computer Engineer with 3+ years of experience specializing in Java Backend Development and Software Architecture. Proficient in SDLC and Agile methodologies, with strong expertise in Core Java, Spring Framework, Microservices, Kafka, Docker, and AWS. Proven success in developing scalable backend applications and high-performance enterprise systems.",
-    currentRole: "Computer Engineer & Backend Developer at IT KRAFT",
+    currentRole: "Training Delivery Specialist at IT Kraft",
     educationSummary: "B.Sc. in Computer Engineering from Middle East Technical University (METU / ODTÜ)",
     careerFocus: "Architecting scalable enterprise backend applications, microservices, and high-performance software systems.",
     interests: ["Java Backend Architecture", "Spring Framework & Microservices", "Machine Learning & LLM Pipelines", "Cloud & DevOps (Docker, AWS, Kafka)", "Software Engineering & Clean Code"]
@@ -301,35 +301,45 @@ export const profileDataEn: ProfileData = {
   ],
   experience: [
     {
-      company: "IT KRAFT",
-      role: "Software Developer & Backend Engineer",
-      location: "Ankara, Turkey",
-      dateRange: "September 2024 - Present",
-      responsibilities: [
-        "Led training delivery and train-the-trainers programs for engineering teams, accelerating onboarding and technical proficiency.",
-        "Contributed to LMS (Learning Management System) platform development, designing scalable backend components and RESTful APIs using Spring (MVC, Data, Security).",
-        "Ensured clean architecture, high scalability, and robust code quality across enterprise software solutions."
-      ],
-      keyAchievements: [
-        "Successfully spearheaded train-the-trainers programs while delivering core LMS backend features.",
-        "Architected scalable Spring backend components focused on clean architecture and performance."
-      ]
+      company: "IT Kraft",
+      role: "Training Delivery Specialist",
+      location: "Ankara · Remote",
+      dateRange: "Sep 2024 — Present",
+      responsibilities: ["I design and deliver training for Java instructors. I also built Spring services for course delivery and instructor workflows."],
+      keyAchievements: []
     },
     {
-      company: "PTTeM",
-      role: "Software Developer",
-      location: "Ankara, Turkey",
-      dateRange: "June 2023 - September 2024",
-      responsibilities: [
-        "Engineered backend architecture for a high-volume wallet-based gift card platform.",
-        "Implemented robust authentication and authorization using Spring Security, Keycloak, and JWT tokens.",
-        "Containerized and deployed microservices via Docker & AWS, integrating Elasticsearch for high-speed search operations."
-      ],
-      keyAchievements: [
-        "Launched wallet-based gift card microservices on AWS with Keycloak OAuth2/JWT security.",
-        "Integrated Elasticsearch to enable real-time transactional search across gift card services."
-      ]
-    }
+      company: "ÜLKEM",
+      role: "Software Engineer",
+      location: "Ankara · On-site",
+      dateRange: "Feb — Sep 2024",
+      responsibilities: ["I worked on PttEM Kart, a gift card platform serving 3,500+ stores and 100+ member businesses. I implemented role-based access with Keycloak and catalog search with Elasticsearch."],
+      keyAchievements: []
+    },
+    {
+      company: "ÜLKEM",
+      role: "Software Engineering Intern",
+      location: "Ankara · On-site",
+      dateRange: "Jan — Feb 2024",
+      responsibilities: ["I completed my METU winter internship at ÜLKEM before joining the company as a full-time software engineer."],
+      keyAchievements: []
+    },
+    {
+      company: "PtteM",
+      role: "Software Engineering Intern",
+      location: "Ankara · On-site",
+      dateRange: "Jul — Aug 2024",
+      responsibilities: ["I spent my summer internship working on the wallet-based PttEM Kart platform."],
+      keyAchievements: []
+    },
+    {
+      company: "CYDEO",
+      role: "Software Engineer",
+      location: "Remote",
+      dateRange: "Jun 2022 — Jan 2024",
+      responsibilities: ["I built Spring Boot and PostgreSQL examples used by 5,000+ learners and ran live coding sessions."],
+      keyAchievements: []
+    },
   ],
   education: [
     {
@@ -339,7 +349,7 @@ export const profileDataEn: ProfileData = {
       dateRange: "2022 - 2026",
       location: "Ankara, Turkey",
       coursework: ["Data Structures & Algorithms", "Operating Systems", "Database Management Systems", "Software Engineering", "Machine Learning", "Computer Networks"],
-      focus: "Comprehensive education in computer engineering, backend microservices, database systems, and artificial intelligence."
+      focus: "At METU in Ankara, my team built Gurme, a restaurant recommendation platform. We placed fifth at the 2025 CENG Demo Day."
     }
   ],
   certifications: [
@@ -539,35 +549,45 @@ export const profileDataTr: ProfileData = {
   ],
   experience: [
     {
-      company: "IT KRAFT",
-      role: "Yazılım Geliştirici & Teknik Eğitim Uzmanı",
-      location: "Ankara, Türkiye",
-      dateRange: "Eylül 2024 - Günümüz",
-      responsibilities: [
-        "Mühendislik ekipleri için teknik eğitim ve eğitici eğitimi (train-the-trainers) programlarına liderlik etti, oryantasyon sürelerini hızlandırdı.",
-        "LMS (Öğrenme Yönetim Sistemi) platformu backend geliştirmesine katkıda bulundu; Spring (MVC, Data, Security) kullanarak ölçeklenebilir RESTful API'ler tasarladı.",
-        "Kurumsal yazılım çözümlerinde temiz mimari, yüksek ölçeklenebilirlik ve kod kalitesini sağladı."
-      ],
-      keyAchievements: [
-        "LMS platformu temel backend özelliklerini geliştirirken eğitici eğitimi programlarına başarıyla liderlik etti.",
-        "Performans ve temiz mimari odaklı ölçeklenebilir Spring backend bileşenleri inşa etti."
-      ]
+      company: "IT Kraft",
+      role: "Teknik Eğitim Uzmanı",
+      location: "Ankara · Uzaktan",
+      dateRange: "Eyl 2024 — Bugün",
+      responsibilities: ["Java eğitmenlerine yönelik eğitimler hazırlıyor ve veriyorum. Eğitim platformunda dersleri ve eğitmenlerin iş akışlarını yöneten Spring servislerini geliştirdim."],
+      keyAchievements: []
     },
     {
-      company: "PTTeM",
-      role: "Yazılım Geliştirici",
-      location: "Ankara, Türkiye",
-      dateRange: "Haziran 2023 - Eylül 2024",
-      responsibilities: [
-        "Yüksek hacimli cüzdan tabanlı hediye kartı platformu için backend mimarisi geliştirdi.",
-        "Spring Security, Keycloak ve JWT token'ları ile güvenli kimlik doğrulama mimarisini kurdu.",
-        "Docker ve AWS üzerinde mikroservis dağıtımları gerçekleştirdi ve Elasticsearch entegrasyonu sağladı."
-      ],
-      keyAchievements: [
-        "Cüzdan tabanlı hediye kartı mikroservislerini AWS üzerinde Keycloak OAuth2/JWT güvenliği ile yayına aldı.",
-        "Hediye kartı servislerinde gerçek zamanlı işlem aramalarını sağlamak için Elasticsearch entegre etti."
-      ]
-    }
+      company: "ÜLKEM",
+      role: "Yazılım Mühendisi",
+      location: "Ankara · Ofiste",
+      dateRange: "Şub — Eyl 2024",
+      responsibilities: ["3.500’den fazla mağazaya ve 100’ü aşkın üye iş yerine hizmet veren PttEM Kart’ta çalıştım. Keycloak ile rol bazlı erişim, Elasticsearch ile katalog araması ekledim."],
+      keyAchievements: []
+    },
+    {
+      company: "ÜLKEM",
+      role: "Yazılım Mühendisliği Stajyeri",
+      location: "Ankara · Ofiste",
+      dateRange: "Oca — Şub 2024",
+      responsibilities: ["ODTÜ kış stajımı ÜLKEM’de tamamladım. Ardından şirkette tam zamanlı yazılım mühendisi olarak çalışmaya başladım."],
+      keyAchievements: []
+    },
+    {
+      company: "PtteM",
+      role: "Yazılım Mühendisliği Stajyeri",
+      location: "Ankara · Ofiste",
+      dateRange: "Tem — Ağu 2024",
+      responsibilities: ["Yaz stajımı dijital cüzdan tabanlı PttEM Kart projesinde tamamladım."],
+      keyAchievements: []
+    },
+    {
+      company: "CYDEO",
+      role: "Yazılım Mühendisi",
+      location: "Uzaktan",
+      dateRange: "Haz 2022 — Oca 2024",
+      responsibilities: ["5.000’den fazla öğrencinin kullandığı Spring Boot ve PostgreSQL örnekleri geliştirdim. Canlı kodlama oturumları düzenledim."],
+      keyAchievements: []
+    },
   ],
   education: [
     {
@@ -577,7 +597,7 @@ export const profileDataTr: ProfileData = {
       dateRange: "2022 - 2026",
       location: "Ankara, Türkiye",
       coursework: ["Veri Yapıları & Algoritmalar", "İşletim Sistemleri", "Veritabanı Yönetim Sistemleri", "Yazılım Mühendisliği", "Makine Öğrenmesi", "Bilgisayar Ağları"],
-      focus: "Bilgisayar mühendisliği, backend mikroservisler, veritabanı sistemleri ve yapay zekâ konularında kapsamlı eğitim."
+      focus: "ODTÜ’de ekibimle Gurme adlı restoran öneri platformunu geliştirdik. 2025 CENG Demo Day’de beşinci olduk."
     }
   ],
   certifications: [
@@ -600,3 +620,19 @@ export const profileDataTr: ProfileData = {
 
 // Fallback compatibility export
 export const profileData: ProfileData = profileDataEn;
+
+// Only upgrade the original two-role seed. Keep custom and admin-managed careers intact.
+export function resolveProfile(profile: ProfileData): ProfileData {
+  const [kraft, ptt] = profile.experience;
+  if (profile.experience.length !== 2 || kraft.company !== "IT KRAFT" ||
+    kraft.dateRange !== "September 2024 - Present" || ptt.company !== "PTTeM" ||
+    ptt.dateRange !== "June 2023 - September 2024" || ptt.role !== "Software Developer" ||
+    !["Software Developer & Training Delivery Specialist", "Software Developer & Backend Engineer"].includes(kraft.role)) {
+    return profile;
+  }
+  return {
+    ...profile,
+    experience: profileDataEn.experience,
+    about: { ...profile.about, currentRole: profileDataEn.about.currentRole },
+  };
+}

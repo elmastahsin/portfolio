@@ -3,7 +3,7 @@ import "server-only";
 import { DatabaseSync } from "node:sqlite";
 import path from "node:path";
 import { initialBlogs, type BlogPost } from "@/data/blogs";
-import { profileData, type ProfileData } from "@/data/profile";
+import { profileData, resolveProfile, type ProfileData } from "@/data/profile";
 
 type SqliteRow = { data: string };
 
@@ -88,7 +88,7 @@ export async function getProfile(): Promise<ProfileData> {
     .get() as SqliteRow | undefined;
 
   if (!row) throw new Error("Profile not found");
-  return JSON.parse(row.data) as ProfileData;
+  return resolveProfile(JSON.parse(row.data) as ProfileData);
 }
 
 export async function saveProfile(profile: ProfileData): Promise<ProfileData> {

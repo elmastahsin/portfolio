@@ -5,17 +5,15 @@ import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 import { useRef, useState } from "react";
 
 type Screenshot = { file: string; width: number; height: number; tr: string; en: string };
-type Visual = { icon: string; screens: Screenshot[] };
+type Visual = { screens: Screenshot[] };
 
 const visuals: Record<string, Visual> = {
   Gurme: {
-    icon: "gurme-icon.png",
     screens: [
       { file: "gurme.jpg", width: 1440, height: 960, tr: "Tanıtım sayfası", en: "Project website" },
     ],
   },
   "The Office": {
-    icon: "the-office-icon.webp",
     screens: [
       { file: "the-office-cover.webp", width: 2504, height: 1848, tr: "Altı ajan ve alt görevleriyle voxel ofis", en: "Six agents and their subtasks in the voxel office" },
       { file: "the-office-detail-01.webp", width: 3248, height: 1848, tr: "Gece görünümünde oturum özeti ve alt ajan", en: "Session summary and subagent at night" },
@@ -23,7 +21,6 @@ const visuals: Record<string, Visual> = {
     ],
   },
   "iPad LED": {
-    icon: "ipad-led-icon.webp",
     screens: [
       { file: "ipad-led-cover.png", width: 1632, height: 1224, tr: "Akşam: biten işlerle yükselmiş şehir ve şarkının ışıkları", en: "Evening: the city built by the day's work, under the song's lights" },
       { file: "ipad-led-day.png", width: 2060, height: 765, tr: "Aynı gün sabah ve akşam (örnek veriyle)", en: "The same day in the morning and the evening (sample data)" },
@@ -31,7 +28,6 @@ const visuals: Record<string, Visual> = {
     ],
   },
   "Todo Pay": {
-    icon: "todo-icon.png",
     screens: [
       { file: "todo-pay-cover.webp", width: 2880, height: 1800, tr: "Yaklaşan kart ödemesi ve ay sonu bütçesi", en: "Next card payment and monthly budget" },
       { file: "todo-pay-detail-01.webp", width: 2880, height: 1800, tr: "Gönderilmiş ve bekleyen ödeme hatırlatıcıları", en: "Sent and scheduled payment reminders" },
@@ -40,7 +36,6 @@ const visuals: Record<string, Visual> = {
     ],
   },
   "Varlık": {
-    icon: "varlik-icon.png",
     screens: [
       { file: "varlik-cover.webp", width: 2880, height: 1800, tr: "Yıllık değer grafiği ve dört varlık sınıfının dağılımı", en: "Annual portfolio performance and allocation across four asset classes" },
       { file: "varlik-detail-01.webp", width: 2880, height: 1800, tr: "Aylık performans ve maliyet karşılaştırması", en: "Monthly performance and cost comparison" },
@@ -48,7 +43,6 @@ const visuals: Record<string, Visual> = {
     ],
   },
   "DisplayDeck": {
-    icon: "displaydeck-icon.webp",
     screens: [
       { file: "displaydeck-cover.webp", width: 600, height: 552, tr: "Parlaklık, kontrast ve giriş seçimi", en: "Brightness, contrast and input selection" },
       { file: "displaydeck-detail-01.webp", width: 600, height: 400, tr: "Üç ekranın masaüstü yerleşimi", en: "Desktop arrangement across three displays" },
@@ -57,7 +51,6 @@ const visuals: Record<string, Visual> = {
     ],
   },
   "Spine": {
-    icon: "spine.png",
     screens: [
       { file: "spine-cover.webp", width: 560, height: 936, tr: "Dengeli duruş ve eşik göstergesi", en: "Good posture and deviation threshold" },
       { file: "spine-detail-01.webp", width: 560, height: 936, tr: "Eşik aşıldığında duruş uyarısı", en: "Posture alert after crossing the threshold" },
@@ -65,7 +58,6 @@ const visuals: Record<string, Visual> = {
     ],
   },
   "FocusBlocker": {
-    icon: "focus.png",
     screens: [
       { file: "focusblocker-cover.webp", width: 800, height: 840, tr: "Sosyal medya odak oturumunda kalan süre", en: "Time remaining in a social media focus session" },
       { file: "focusblocker-detail-01.webp", width: 800, height: 1120, tr: "Site ve uygulama engelleme listeleri", en: "Website and application block lists" },
@@ -73,7 +65,6 @@ const visuals: Record<string, Visual> = {
     ],
   },
   "LinguaFill": {
-    icon: "lingua-icon.png",
     screens: [
       { file: "linguafill-cover.webp", width: 2880, height: 1800, tr: "Türkçe verilerle otomatik doldurulan dokuz alan", en: "Nine fields automatically filled with Turkish data" },
       { file: "linguafill-detail-01.webp", width: 2880, height: 1800, tr: "İngilizce örnek verilerle form doldurma", en: "Form filling with English sample data" },
@@ -81,13 +72,6 @@ const visuals: Record<string, Visual> = {
     ],
   },
 };
-
-export function ProjectIcon({ name, number }: { name: string; number: number }) {
-  const icon = visuals[name]?.icon;
-  if (!icon) return <span className="font-mono text-xs text-text-tertiary">{String(number).padStart(2, "0")}</span>;
-  return <Image alt="" src={`/projects/${icon}`} width={48} height={48}
-    className={`w-full rounded-[22%] ${name === "DisplayDeck" ? "dark:invert" : ""}`} />;
-}
 
 export function ProjectPreview({ name, tr }: { name: string; tr: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -107,7 +91,7 @@ export function ProjectPreview({ name, tr }: { name: string; tr: boolean }) {
 
   return (
     <>
-      <button type="button" className="group/preview mx-auto block w-full min-w-0 cursor-zoom-in text-left"
+      <button type="button" className="group/preview block w-full min-w-0 cursor-zoom-in text-left"
         style={{ maxWidth: Math.max(cover.width / 2, 288) }} aria-haspopup="dialog"
         aria-label={`${tr ? "Büyüt" : "Enlarge"} · ${name} · ${cover[language]}`} onClick={() => dialog.current?.showModal()}>
         <Image src={`/projects/${cover.file}`} alt="" width={cover.width} height={cover.height}
